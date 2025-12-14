@@ -1,0 +1,1113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FIN-AID | Apply for Micro-Loan</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body { 
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #f8fafc 0%, #fdf2f8 100%);
+            min-height: 100vh;
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, #ec4899 0%, #3b82f6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .glass-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 
+                0 4px 20px rgba(0, 0, 0, 0.05),
+                0 0 0 1px rgba(236, 72, 153, 0.05);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .glass-card:hover {
+            box-shadow: 
+                0 10px 40px rgba(236, 72, 153, 0.15),
+                0 0 0 1px rgba(59, 130, 246, 0.1);
+        }
+        
+        .gradient-button {
+            background: linear-gradient(135deg, #ec4899 0%, #3b82f6 100%);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .gradient-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.7s ease;
+        }
+        
+        .gradient-button:hover::before {
+            left: 100%;
+        }
+        
+        .gradient-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 32px rgba(236, 72, 153, 0.2);
+        }
+        
+        .input-slider {
+            -webkit-appearance: none;
+            width: 100%;
+            height: 8px;
+            border-radius: 4px;
+            background: linear-gradient(90deg, #f3f4f6 0%, #e5e7eb 100%);
+            outline: none;
+        }
+        
+        .input-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #ec4899 0%, #3b82f6 100%);
+            cursor: pointer;
+            border: 3px solid white;
+            box-shadow: 0 4px 12px rgba(236, 72, 153, 0.3);
+        }
+        
+        .input-slider::-moz-range-thumb {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #ec4899 0%, #3b82f6 100%);
+            cursor: pointer;
+            border: 3px solid white;
+            box-shadow: 0 4px 12px rgba(236, 72, 153, 0.3);
+        }
+        
+        .step-card {
+            background: white;
+            border-radius: 1rem;
+            padding: 2rem;
+            border: 2px solid transparent;
+            background-clip: padding-box;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        
+        .step-card.active {
+            border: 2px solid;
+            border-image: linear-gradient(135deg, #ec4899 0%, #3b82f6 100%) 1;
+            box-shadow: 0 8px 32px rgba(236, 72, 153, 0.12);
+        }
+        
+        .step-card.completed {
+            border: 2px solid #10b981;
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.05) 0%, rgba(16, 185, 129, 0.1) 100%);
+        }
+        
+        .progress-step {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: white;
+            border: 2px solid #e5e7eb;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: #6b7280;
+            transition: all 0.3s ease;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .progress-step.active {
+            background: linear-gradient(135deg, #ec4899 0%, #3b82f6 100%);
+            color: white;
+            border-color: transparent;
+            transform: scale(1.1);
+        }
+        
+        .progress-step.completed {
+            background: #10b981;
+            color: white;
+            border-color: transparent;
+        }
+        
+        .progress-connector {
+            flex: 1;
+            height: 2px;
+            background: #e5e7eb;
+            margin: 0 1rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .progress-connector.completed {
+            background: linear-gradient(90deg, #10b981, #3b82f6);
+        }
+        
+        .progress-connector.active::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 100%;
+            width: 50%;
+            background: linear-gradient(90deg, #10b981, #3b82f6);
+            animation: progressFill 2s ease-in-out infinite;
+        }
+        
+        @keyframes progressFill {
+            0% { width: 0%; }
+            50% { width: 100%; }
+            100% { width: 0%; }
+        }
+        
+        .document-upload {
+            border: 2px dashed #d1d5db;
+            border-radius: 1rem;
+            padding: 2rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: #f9fafb;
+        }
+        
+        .document-upload:hover {
+            border-color: #3b82f6;
+            background: #eff6ff;
+            transform: translateY(-2px);
+        }
+        
+        .document-upload.dragover {
+            border-color: #10b981;
+            background: #d1fae5;
+        }
+        
+        .feature-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: linear-gradient(135deg, rgba(236, 72, 153, 0.1) 0%, rgba(59, 130, 246, 0.1) 100%);
+            color: #1f2937;
+            padding: 0.5rem 1rem;
+            border-radius: 2rem;
+            font-weight: 500;
+            font-size: 0.875rem;
+            border: 1px solid rgba(236, 72, 153, 0.2);
+        }
+        
+        .amount-bubble {
+            background: linear-gradient(135deg, #ec4899 0%, #3b82f6 100%);
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 1rem;
+            font-weight: 700;
+            display: inline-block;
+            box-shadow: 0 8px 24px rgba(236, 72, 153, 0.2);
+            font-size: 1.5rem;
+        }
+        
+        .timeline-item {
+            position: relative;
+            padding-left: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0.5rem;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #ec4899 0%, #3b82f6 100%);
+        }
+        
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            left: 5px;
+            top: 1.5rem;
+            bottom: -2rem;
+            width: 2px;
+            background: #e5e7eb;
+        }
+        
+        .timeline-item:last-child::after {
+            display: none;
+        }
+        
+        .tooltip {
+            position: relative;
+        }
+        
+        .tooltip:hover .tooltip-content {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+        
+        .tooltip-content {
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%) translateY(-10px);
+            background: #1f2937;
+            color: white;
+            padding: 0.75rem 1rem;
+            border-radius: 0.5rem;
+            font-size: 0.875rem;
+            width: 200px;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            z-index: 10;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        .tooltip-content::before {
+            content: '';
+            position: absolute;
+            top: -6px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-left: 6px solid transparent;
+            border-right: 6px solid transparent;
+            border-bottom: 6px solid #1f2937;
+        }
+        
+        .animate-in {
+            animation: fadeInUp 0.6s ease-out;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        .success-check {
+            width: 80px;
+            height: 80px;
+            background: #10b981;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 2rem;
+            animation: scaleIn 0.5s ease-out;
+        }
+        
+        @keyframes scaleIn {
+            from {
+                transform: scale(0);
+                opacity: 0;
+            }
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+        
+        .input-with-icon {
+            position: relative;
+        }
+        
+        .input-with-icon input,
+        .input-with-icon select {
+            padding-left: 3rem;
+        }
+        
+        .input-with-icon i {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #6b7280;
+        }
+    </style>
+</head>
+<body class="text-gray-800">
+
+<nav class="bg-white shadow-xl sticky top-0 z-50 border-b border-gray-100">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+        <h1 class="text-3xl font-extrabold gradient-text tracking-tight">FIN-AID</h1>
+        <div class="space-x-8 font-medium text-gray-700">
+            <a href="index.html" class="hover:text-pink-600 transition duration-300 hover:scale-105">Home</a>
+            <a href="features.html" class="hover:text-pink-600 transition duration-300 hover:scale-105">Features</a>
+            <a href="dashboard.html" class="hover:text-pink-600 transition duration-300 hover:scale-105">Dashboard</a>
+            <a href="calculator.html" class="hover:text-pink-600 transition duration-300 hover:scale-105">Calculator</a>
+            <a href="loan-apply.html" class="gradient-button px-5 py-2.5 text-white rounded-xl font-semibold shadow-lg hover:shadow-xl transform hover:scale-105">
+                Apply Now
+            </a>
+        </div>
+    </div>
+</nav>
+
+<section class="relative overflow-hidden py-12">
+    <div class="absolute inset-0 bg-gradient-to-r from-pink-500/5 via-blue-500/5 to-purple-500/5"></div>
+    <div class="absolute top-0 right-0 w-64 h-64 bg-pink-300/10 rounded-full blur-3xl"></div>
+    <div class="absolute bottom-0 left-0 w-64 h-64 bg-blue-300/10 rounded-full blur-3xl"></div>
+    
+    <div class="max-w-7xl mx-auto px-6 relative">
+        <div class="text-center mb-12 animate-in">
+            <h2 class="text-5xl font-bold text-gray-900 mb-4">
+                Your <span class="gradient-text">3-Step Loan</span> Application
+            </h2>
+            <p class="text-gray-600 text-lg max-w-3xl mx-auto mb-8">
+                Secure funds up to ₹50,000 with minimal documentation and instant AI-powered verification.
+            </p>
+            
+            <!-- Application Progress -->
+            <div class="flex items-center justify-center mb-12 animate-in" style="animation-delay: 0.1s;">
+                <div class="progress-step active">1</div>
+                <div class="progress-connector active"></div>
+                <div class="progress-step">2</div>
+                <div class="progress-connector"></div>
+                <div class="progress-step">3</div>
+            </div>
+            
+            <!-- Quick Features -->
+            <div class="flex flex-wrap justify-center gap-4 mb-8 animate-in" style="animation-delay: 0.2s;">
+                <div class="feature-badge">
+                    <i class="fas fa-bolt text-pink-500"></i>
+                    <span>Instant Eligibility Check</span>
+                </div>
+                <div class="feature-badge">
+                    <i class="fas fa-shield-alt text-blue-500"></i>
+                    <span>Bank-Level Security</span>
+                </div>
+                <div class="feature-badge">
+                    <i class="fas fa-clock text-green-500"></i>
+                    <span>24-Hour Disbursal</span>
+                </div>
+                <div class="feature-badge">
+                    <i class="fas fa-female text-purple-500"></i>
+                    <span>Women-First Approach</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="max-w-4xl mx-auto px-6 py-8">
+    <div class="grid lg:grid-cols-3 gap-8">
+        
+        <!-- Main Application Form -->
+        <div class="lg:col-span-2 space-y-8">
+            <!-- Step 1: Personal Details -->
+            <div class="step-card active animate-in" id="step1">
+                <div class="flex items-center justify-between mb-6">
+                    <div class="flex items-center space-x-4">
+                        <div class="progress-step active">1</div>
+                        <div>
+                            <h3 class="text-2xl font-bold text-gray-900">Personal Details</h3>
+                            <p class="text-gray-600">Basic information for verification</p>
+                        </div>
+                    </div>
+                    <div class="text-sm text-green-600 font-semibold bg-green-100 px-3 py-1 rounded-full">
+                        <i class="fas fa-check mr-1"></i> Active
+                    </div>
+                </div>
+                
+                <div class="space-y-6">
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div class="input-with-icon">
+                            <i class="fas fa-user text-pink-500"></i>
+                            <input type="text" 
+                                   placeholder="Full Name (as per Aadhaar)" 
+                                   class="w-full border border-gray-300 rounded-xl p-4 focus:outline-none focus:ring-2 focus:ring-pink-500 focus:border-transparent transition"
+                                   required>
+                        </div>
+                        
+                        <div class="input-with-icon">
+                            <i class="fas fa-envelope text-blue-500"></i>
+                            <input type="email" 
+                                   placeholder="Email Address" 
+                                   class="w-full border border-gray-300 rounded-xl p-4 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition"
+                                   required>
+                        </div>
+                    </div>
+                    
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div class="input-with-icon">
+                            <i class="fas fa-phone text-green-500"></i>
+                            <input type="tel" 
+                                   placeholder="Mobile Number" 
+                                   class="w-full border border-gray-300 rounded-xl p-4 focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent transition"
+                                   required>
+                            <div class="text-xs text-gray-500 mt-2">OTP verification required</div>
+                        </div>
+                        
+                        <div class="input-with-icon">
+                            <i class="fas fa-id-card text-purple-500"></i>
+                            <input type="text" 
+                                   placeholder="Aadhaar Number" 
+                                   pattern="[0-9]{12}"
+                                   class="w-full border border-gray-300 rounded-xl p-4 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent transition"
+                                   required>
+                        </div>
+                    </div>
+                    
+                    <div class="input-with-icon">
+                        <i class="fas fa-map-marker-alt text-yellow-500"></i>
+                        <input type="text" 
+                               placeholder="Residential Address" 
+                               class="w-full border border-gray-300 rounded-xl p-4 focus:outline-none focus:ring-2 focus:ring-yellow-500 focus:border-transparent transition"
+                               required>
+                    </div>
+                    
+                    <div class="flex items-center justify-between pt-6 border-t border-gray-200">
+                        <div class="text-sm text-gray-600">
+                            <i class="fas fa-info-circle mr-2"></i>
+                            Your data is encrypted and secure
+                        </div>
+                        <button onclick="nextStep(2)" 
+                                class="gradient-button px-8 py-3 text-white font-semibold rounded-xl shadow-lg">
+                            Continue to Step 2 <i class="fas fa-arrow-right ml-2"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Step 2: Loan Requirements -->
+            <div class="step-card animate-in" style="animation-delay: 0.1s; display: none;" id="step2">
+                <div class="flex items-center justify-between mb-6">
+                    <div class="flex items-center space-x-4">
+                        <div class="progress-step">2</div>
+                        <div>
+                            <h3 class="text-2xl font-bold text-gray-900">Loan Requirements</h3>
+                            <p class="text-gray-600">Customize your loan details</p>
+                        </div>
+                    </div>
+                    <div class="text-sm text-gray-500 font-semibold bg-gray-100 px-3 py-1 rounded-full">
+                        Next Step
+                    </div>
+                </div>
+                
+                <div class="space-y-8">
+                    <!-- Loan Amount Slider -->
+                    <div>
+                        <div class="flex justify-between items-center mb-4">
+                            <label class="block text-gray-700 font-bold text-lg">Loan Amount</label>
+                            <div class="amount-bubble" id="loanAmountDisplay">₹25,000</div>
+                        </div>
+                        <input type="range" id="loanAmountRange" min="1000" max="50000" step="1000" value="25000" 
+                               class="input-slider">
+                        <div class="flex justify-between text-sm text-gray-500 mt-4">
+                            <span>₹1,000</span>
+                            <span>₹50,000</span>
+                        </div>
+                        <div class="grid grid-cols-4 gap-2 mt-4">
+                            <button onclick="setLoanAmount(10000)" class="px-3 py-2 bg-gray-100 hover:bg-gray-200 rounded-lg text-sm transition">₹10K</button>
+                            <button onclick="setLoanAmount(25000)" class="px-3 py-2 bg-blue-100 text-blue-700 font-semibold rounded-lg text-sm">₹25K</button>
+                            <button onclick="setLoanAmount(35000)" class="px-3 py-2 bg-gray-100 hover:bg-gray-200 rounded-lg text-sm transition">₹35K</button>
+                            <button onclick="setLoanAmount(50000)" class="px-3 py-2 bg-gray-100 hover:bg-gray-200 rounded-lg text-sm transition">₹50K</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Loan Purpose -->
+                    <div>
+                        <label class="block text-gray-700 font-bold text-lg mb-4">Loan Purpose</label>
+                        <div class="grid md:grid-cols-2 gap-4">
+                            <div class="p-4 border-2 border-gray-200 rounded-xl hover:border-pink-500 hover:bg-pink-50 cursor-pointer transition">
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-10 h-10 bg-pink-100 rounded-lg flex items-center justify-center">
+                                        <i class="fas fa-store text-pink-600"></i>
+                                    </div>
+                                    <div>
+                                        <p class="font-semibold text-gray-900">Business Capital</p>
+                                        <p class="text-sm text-gray-600">Starting/expanding business</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="p-4 border-2 border-gray-200 rounded-xl hover:border-blue-500 hover:bg-blue-50 cursor-pointer transition">
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center">
+                                        <i class="fas fa-graduation-cap text-blue-600"></i>
+                                    </div>
+                                    <div>
+                                        <p class="font-semibold text-gray-900">Skill Training</p>
+                                        <p class="text-sm text-gray-600">Education & skill development</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="input-with-icon mt-6">
+                            <i class="fas fa-bullseye text-green-500"></i>
+                            <select class="w-full border border-gray-300 rounded-xl p-4 focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent transition appearance-none" required>
+                                <option value="">Select Specific Purpose</option>
+                                <option value="tailoring">Tailoring Equipment Purchase</option>
+                                <option value="handicrafts">Handicraft Business Setup</option>
+                                <option value="beauty">Beauty Parlor Equipment</option>
+                                <option value="education">Higher Education Fees</option>
+                                <option value="health">Medical Treatment</option>
+                                <option value="home">Home Renovation</option>
+                                <option value="other">Other Purpose</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <!-- Document Upload -->
+                    <div>
+                        <label class="block text-gray-700 font-bold text-lg mb-4">Document Upload (Optional)</label>
+                        <div class="document-upload" id="documentDropzone">
+                            <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                                <i class="fas fa-cloud-upload-alt text-blue-600 text-2xl"></i>
+                            </div>
+                            <p class="text-gray-700 font-semibold mb-2">Drag & drop documents here</p>
+                            <p class="text-gray-600 text-sm mb-4">Or click to browse files</p>
+                            <input type="file" class="hidden" id="documentInput" multiple>
+                            <div class="text-xs text-gray-500">Supports: PDF, JPG, PNG (Max 5MB each)</div>
+                        </div>
+                        <div id="uploadedFiles" class="mt-4 space-y-2"></div>
+                    </div>
+                    
+                    <div class="flex items-center justify-between pt-6 border-t border-gray-200">
+                        <button onclick="prevStep(1)" 
+                                class="px-6 py-3 border border-gray-300 text-gray-700 font-semibold rounded-xl hover:bg-gray-50 transition">
+                            <i class="fas fa-arrow-left mr-2"></i> Back
+                        </button>
+                        <button onclick="nextStep(3)" 
+                                class="gradient-button px-8 py-3 text-white font-semibold rounded-xl shadow-lg">
+                            Continue to Step 3 <i class="fas fa-arrow-right ml-2"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Step 3: Verification & Submission -->
+            <div class="step-card animate-in" style="animation-delay: 0.2s; display: none;" id="step3">
+                <div class="flex items-center justify-between mb-6">
+                    <div class="flex items-center space-x-4">
+                        <div class="progress-step">3</div>
+                        <div>
+                            <h3 class="text-2xl font-bold text-gray-900">Verification & Submission</h3>
+                            <p class="text-gray-600">Final review and consent</p>
+                        </div>
+                    </div>
+                    <div class="text-sm text-gray-500 font-semibold bg-gray-100 px-3 py-1 rounded-full">
+                        Final Step
+                    </div>
+                </div>
+                
+                <div class="space-y-8">
+                    <!-- Loan Summary -->
+                    <div class="bg-gradient-to-r from-blue-50 to-pink-50 p-6 rounded-2xl border border-blue-200">
+                        <h4 class="text-lg font-bold text-gray-900 mb-4">Loan Summary</h4>
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div>
+                                <p class="text-sm text-gray-600">Loan Amount</p>
+                                <p class="text-2xl font-bold text-gray-900" id="summaryAmount">₹25,000</p>
+                            </div>
+                            <div>
+                                <p class="text-sm text-gray-600">Estimated EMI</p>
+                                <p class="text-2xl font-bold text-pink-600" id="summaryEMI">₹2,661</p>
+                            </div>
+                        </div>
+                        <div class="mt-4 text-sm text-gray-600">
+                            <i class="fas fa-info-circle mr-2"></i>
+                            Based on 12% interest rate for 12 months
+                        </div>
+                    </div>
+                    
+                    <!-- Consent Checks -->
+                    <div class="space-y-4">
+                        <div class="flex items-start">
+                            <input type="checkbox" id="consent1" class="h-5 w-5 text-green-600 focus:ring-green-500 border-gray-300 rounded mt-1" required>
+                            <label for="consent1" class="ml-3 text-gray-700">
+                                <span class="font-semibold">I consent to Aadhaar verification</span> for instant eligibility check using alternative data scoring.
+                            </label>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <input type="checkbox" id="consent2" class="h-5 w-5 text-green-600 focus:ring-green-500 border-gray-300 rounded mt-1" required>
+                            <label for="consent2" class="ml-3 text-gray-700">
+                                <span class="font-semibold">I agree to FIN-AID terms and conditions</span> and confirm that all provided information is accurate.
+                            </label>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <input type="checkbox" id="consent3" class="h-5 w-5 text-green-600 focus:ring-green-500 border-gray-300 rounded mt-1" required>
+                            <label for="consent3" class="ml-3 text-gray-700">
+                                <span class="font-semibold">I understand the Skill-to-Credit program</span> requirements and agree to complete relevant skill modules.
+                            </label>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <input type="checkbox" id="consent4" class="h-5 w-5 text-green-600 focus:ring-green-500 border-gray-300 rounded mt-1" required>
+                            <label for="consent4" class="ml-3 text-gray-700">
+                                <span class="font-semibold">I authorize credit verification</span> from RBI-approved credit bureaus for loan processing.
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <!-- OTP Verification -->
+                    <div class="bg-gradient-to-r from-green-50 to-emerald-50 p-6 rounded-2xl border border-green-200">
+                        <h4 class="text-lg font-bold text-gray-900 mb-4">Mobile Verification</h4>
+                        <div class="grid md:grid-cols-3 gap-4">
+                            <div class="input-with-icon">
+                                <i class="fas fa-mobile-alt text-green-500"></i>
+                                <input type="tel" 
+                                       placeholder="Enter Mobile Number" 
+                                       class="w-full border border-gray-300 rounded-xl p-4 focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent transition"
+                                       id="otpMobile">
+                            </div>
+                            <button onclick="sendOTP()" 
+                                    class="gradient-button text-white font-semibold rounded-xl">
+                                Send OTP
+                            </button>
+                            <div class="input-with-icon">
+                                <i class="fas fa-key text-purple-500"></i>
+                                <input type="text" 
+                                       placeholder="Enter OTP" 
+                                       class="w-full border border-gray-300 rounded-xl p-4 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent transition"
+                                       id="otpCode">
+                            </div>
+                        </div>
+                        <div class="text-xs text-gray-500 mt-3">
+                            <i class="fas fa-lock mr-1"></i>
+                            OTP expires in 10 minutes. Message and data rates may apply.
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-center justify-between pt-6 border-t border-gray-200">
+                        <button onclick="prevStep(2)" 
+                                class="px-6 py-3 border border-gray-300 text-gray-700 font-semibold rounded-xl hover:bg-gray-50 transition">
+                            <i class="fas fa-arrow-left mr-2"></i> Back
+                        </button>
+                        <button onclick="submitApplication()" 
+                                class="gradient-button px-8 py-4 text-white font-bold rounded-xl shadow-lg pulse text-lg">
+                            <i class="fas fa-paper-plane mr-2"></i> Submit Application
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Success Screen -->
+            <div class="step-card completed animate-in" style="animation-delay: 0.3s; display: none;" id="successScreen">
+                <div class="text-center py-12">
+                    <div class="success-check">
+                        <i class="fas fa-check text-white text-3xl"></i>
+                    </div>
+                    <h3 class="text-3xl font-bold text-gray-900 mb-4">Application Submitted Successfully!</h3>
+                    <p class="text-gray-600 text-lg mb-8 max-w-2xl mx-auto">
+                        Your loan application has been received. Our AI-powered system is processing your eligibility. 
+                        You'll receive an update within 24 hours.
+                    </p>
+                    
+                    <div class="grid md:grid-cols-3 gap-6 mb-8">
+                        <div class="p-4 bg-blue-50 rounded-xl">
+                            <p class="text-sm text-gray-600">Application ID</p>
+                            <p class="text-lg font-bold text-gray-900">FNA-2024-789456</p>
+                        </div>
+                        <div class="p-4 bg-pink-50 rounded-xl">
+                            <p class="text-sm text-gray-600">Estimated Decision</p>
+                            <p class="text-lg font-bold text-gray-900">Within 24 Hours</p>
+                        </div>
+                        <div class="p-4 bg-green-50 rounded-xl">
+                            <p class="text-sm text-gray-600">Next Steps</p>
+                            <p class="text-lg font-bold text-gray-900">Check Dashboard</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                        <a href="dashboard.html" 
+                           class="gradient-button px-8 py-3 text-white font-semibold rounded-xl shadow-lg">
+                            <i class="fas fa-tachometer-alt mr-2"></i> Go to Dashboard
+                        </a>
+                        <a href="index.html" 
+                           class="px-8 py-3 border border-blue-600 text-blue-600 font-semibold rounded-xl hover:bg-blue-50 transition">
+                            <i class="fas fa-home mr-2"></i> Return Home
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Right Sidebar -->
+        <div class="space-y-8">
+            <!-- Timeline -->
+            <div class="glass-card rounded-2xl p-6 animate-in" style="animation-delay: 0.3s;">
+                <h4 class="text-xl font-bold text-gray-900 mb-6">Application Timeline</h4>
+                <div class="space-y-4">
+                    <div class="timeline-item">
+                        <p class="font-semibold text-gray-900">Step 1: Application</p>
+                        <p class="text-sm text-gray-600">Complete the 3-step form with your details</p>
+                    </div>
+                    <div class="timeline-item">
+                        <p class="font-semibold text-gray-900">Step 2: AI Verification</p>
+                        <p class="text-sm text-gray-600">Instant eligibility check using alternative data</p>
+                    </div>
+                    <div class="timeline-item">
+                        <p class="font-semibold text-gray-900">Step 3: Skill Module</p>
+                        <p class="text-sm text-gray-600">Complete relevant skill training (if applicable)</p>
+                    </div>
+                    <div class="timeline-item">
+                        <p class="font-semibold text-gray-900">Step 4: Approval</p>
+                        <p class="text-sm text-gray-600">Receive loan decision within 24 hours</p>
+                    </div>
+                    <div class="timeline-item">
+                        <p class="font-semibold text-gray-900">Step 5: Disbursal</p>
+                        <p class="text-sm text-gray-600">Funds transferred to your bank account</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Benefits Card -->
+            <div class="glass-card rounded-2xl p-6 animate-in" style="animation-delay: 0.4s;">
+                <h4 class="text-xl font-bold text-gray-900 mb-4">Why Choose FIN-AID?</h4>
+                <ul class="space-y-3">
+                    <li class="flex items-start text-sm">
+                        <i class="fas fa-check-circle text-green-500 mt-1 mr-2"></i>
+                        <span class="text-gray-700">Minimal documentation required</span>
+                    </li>
+                    <li class="flex items-start text-sm">
+                        <i class="fas fa-check-circle text-green-500 mt-1 mr-2"></i>
+                        <span class="text-gray-700">24-hour disbursal for approved loans</span>
+                    </li>
+                    <li class="flex items-start text-sm">
+                        <i class="fas fa-check-circle text-green-500 mt-1 mr-2"></i>
+                        <span class="text-gray-700">No collateral required</span>
+                    </li>
+                    <li class="flex items-start text-sm">
+                        <i class="fas fa-check-circle text-green-500 mt-1 mr-2"></i>
+                        <span class="text-gray-700">Skill-based interest reduction</span>
+                    </li>
+                    <li class="flex items-start text-sm">
+                        <i class="fas fa-check-circle text-green-500 mt-1 mr-2"></i>
+                        <span class="text-gray-700">RBCP safety net for emergencies</span>
+                    </li>
+                </ul>
+            </div>
+            
+            <!-- Support Card -->
+            <div class="glass-card rounded-2xl p-6 animate-in" style="animation-delay: 0.5s;">
+                <h4 class="text-xl font-bold text-gray-900 mb-4">Need Help?</h4>
+                <div class="space-y-4">
+                    <div class="flex items-center space-x-3 p-3 bg-gray-50 rounded-lg">
+                        <div class="w-10 h-10 bg-pink-100 rounded-lg flex items-center justify-center">
+                            <i class="fas fa-robot text-pink-600"></i>
+                        </div>
+                        <div>
+                            <p class="font-semibold text-gray-900">AI Assistant</p>
+                            <p class="text-xs text-gray-600">24/7 chat support</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center space-x-3 p-3 bg-gray-50 rounded-lg">
+                        <div class="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center">
+                            <i class="fas fa-phone-alt text-blue-600"></i>
+                        </div>
+                        <div>
+                            <p class="font-semibold text-gray-900">Call Support</p>
+                            <p class="text-xs text-gray-600">1800-XXX-XXXX</p>
+                        </div>
+                    </div>
+                    <a href="#" class="block text-center text-blue-600 font-semibold hover:text-blue-700 transition text-sm">
+                        <i class="fas fa-question-circle mr-2"></i> View FAQ
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer class="bg-gray-900 text-white py-10 mt-12">
+    <div class="max-w-7xl mx-auto px-6 text-center">
+        <p class="text-gray-400">© 2025 FIN-AID. Credit that understands life. | Empowering women toward financial freedom.</p>
+    </div>
+</footer>
+
+<script>
+    // Current step tracking
+    let currentStep = 1;
+    
+    // Initialize on load
+    document.addEventListener('DOMContentLoaded', function() {
+        updateLoanDisplay();
+        setupDocumentUpload();
+        
+        // Add animation delays
+        setTimeout(() => {
+            document.querySelectorAll('.animate-in').forEach((el, index) => {
+                el.style.animationDelay = `${index * 0.1}s`;
+            });
+        }, 100);
+    });
+
+    function updateLoanDisplay() {
+        const loanRange = document.getElementById('loanAmountRange');
+        const loanDisplay = document.getElementById('loanAmountDisplay');
+        const summaryAmount = document.getElementById('summaryAmount');
+        
+        if (loanRange && loanDisplay) {
+            loanDisplay.textContent = `₹${parseInt(loanRange.value).toLocaleString('en-IN')}`;
+            if (summaryAmount) {
+                summaryAmount.textContent = `₹${parseInt(loanRange.value).toLocaleString('en-IN')}`;
+            }
+        }
+    }
+
+    function setLoanAmount(amount) {
+        const loanRange = document.getElementById('loanAmountRange');
+        loanRange.value = amount;
+        updateLoanDisplay();
+        calculateEMI(amount);
+    }
+
+    function calculateEMI(amount = null) {
+        if (!amount) {
+            amount = document.getElementById('loanAmountRange').value;
+        }
+        const interestRate = 12; // Default 12%
+        const tenure = 12; // Default 12 months
+        
+        // Monthly rate
+        const R = interestRate / (12 * 100); 
+        
+        // EMI Calculation
+        const EMI = amount * R * Math.pow(1 + R, tenure) / (Math.pow(1 + R, tenure) - 1);
+        const totalPayment = EMI * tenure;
+        
+        // Update summary
+        const summaryEMI = document.getElementById('summaryEMI');
+        if (summaryEMI) {
+            summaryEMI.textContent = `₹${Math.round(EMI).toLocaleString('en-IN')}`;
+        }
+    }
+
+    function setupDocumentUpload() {
+        const dropzone = document.getElementById('documentDropzone');
+        const fileInput = document.getElementById('documentInput');
+        const uploadedFiles = document.getElementById('uploadedFiles');
+        
+        if (!dropzone || !fileInput) return;
+        
+        dropzone.addEventListener('click', () => fileInput.click());
+        
+        dropzone.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            dropzone.classList.add('dragover');
+        });
+        
+        dropzone.addEventListener('dragleave', () => {
+            dropzone.classList.remove('dragover');
+        });
+        
+        dropzone.addEventListener('drop', (e) => {
+            e.preventDefault();
+            dropzone.classList.remove('dragover');
+            handleFiles(e.dataTransfer.files);
+        });
+        
+        fileInput.addEventListener('change', (e) => {
+            handleFiles(e.target.files);
+        });
+        
+        function handleFiles(files) {
+            Array.from(files).forEach(file => {
+                if (file.size > 5 * 1024 * 1024) {
+                    alert('File size exceeds 5MB limit: ' + file.name);
+                    return;
+                }
+                
+                const fileElement = document.createElement('div');
+                fileElement.className = 'flex items-center justify-between p-3 bg-gray-50 rounded-lg';
+                fileElement.innerHTML = `
+                    <div class="flex items-center space-x-3">
+                        <div class="w-8 h-8 bg-blue-100 rounded-lg flex items-center justify-center">
+                            <i class="fas fa-file text-blue-600"></i>
+                        </div>
+                        <div>
+                            <p class="font-medium text-gray-900 text-sm">${file.name}</p>
+                            <p class="text-xs text-gray-500">${(file.size / 1024).toFixed(2)} KB</p>
+                        </div>
+                    </div>
+                    <button onclick="removeFile(this)" class="text-red-500 hover:text-red-700">
+                        <i class="fas fa-times"></i>
+                    </button>
+                `;
+                uploadedFiles.appendChild(fileElement);
+            });
+            
+            fileInput.value = '';
+        }
+    }
+
+    function removeFile(button) {
+        button.closest('div').remove();
+    }
+
+    function nextStep(step) {
+        // Hide current step
+        document.getElementById(`step${currentStep}`).style.display = 'none';
+        
+        // Show next step
+        document.getElementById(`step${step}`).style.display = 'block';
+        
+        // Update progress indicators
+        updateProgressIndicators(currentStep, step);
+        
+        // Update current step
+        currentStep = step;
+        
+        // Scroll to top of form
+        window.scrollTo({ top: 400, behavior: 'smooth' });
+        
+        // If moving to step 3, calculate EMI
+        if (step === 3) {
+            const amount = document.getElementById('loanAmountRange').value;
+            calculateEMI(amount);
+        }
+    }
+
+    function prevStep(step) {
+        // Hide current step
+        document.getElementById(`step${currentStep}`).style.display = 'none';
+        
+        // Show previous step
+        document.getElementById(`step${step}`).style.display = 'block';
+        
+        // Update progress indicators
+        updateProgressIndicators(currentStep, step, true);
+        
+        // Update current step
+        currentStep = step;
+        
+        // Scroll to top of form
+        window.scrollTo({ top: 400, behavior: 'smooth' });
+    }
+
+    function updateProgressIndicators(oldStep, newStep, isBackward = false) {
+        // Update step numbers
+        document.querySelectorAll('.progress-step').forEach((step, index) => {
+            const stepNumber = index + 1;
+            if (stepNumber === newStep) {
+                step.classList.add('active');
+                step.classList.remove('completed');
+            } else if (stepNumber < newStep) {
+                step.classList.add('completed');
+                step.classList.remove('active');
+            } else {
+                step.classList.remove('active', 'completed');
+            }
+        });
+        
+        // Update connectors
+        document.querySelectorAll('.progress-connector').forEach((connector, index) => {
+            if (index + 1 < newStep) {
+                connector.classList.add('completed');
+                connector.classList.remove('active');
+            } else if (index + 1 === newStep - 1) {
+                connector.classList.add('active');
+                connector.classList.remove('completed');
+            } else {
+                connector.classList.remove('active', 'completed');
+            }
+        });
+    }
+
+    function sendOTP() {
+        const mobile = document.getElementById('otpMobile').value;
+        if (!mobile || mobile.length !== 10) {
+            alert('Please enter a valid 10-digit mobile number');
+            return;
+        }
+        
+        // Simulate OTP sending
+        const button = event.currentTarget;
+        const originalText = button.innerHTML;
+        button.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i> Sending...';
+        button.disabled = true;
+        
+        setTimeout(() => {
+            button.innerHTML = originalText;
+            button.disabled = false;
+            alert(`OTP sent to ${mobile}. In a real implementation, this would trigger SMS delivery.`);
+        }, 1500);
+    }
+
+    function submitApplication() {
+        // Validate all consent checkboxes
+        const consents = ['consent1', 'consent2', 'consent3', 'consent4'];
+        for (const consentId of consents) {
+            const consent = document.getElementById(consentId);
+            if (!consent || !consent.checked) {
+                alert('Please check all consent boxes to proceed.');
+                return;
+            }
+        }
+        
+        // Validate OTP
+        const otp = document.getElementById('otpCode').value;
+        if (!otp || otp.length !== 6) {
+            alert('Please enter a valid 6-digit OTP.');
+            return;
+        }
+        
+        // Simulate form submission
+        const button = event.currentTarget;
+        const originalText = button.innerHTML;
+        button.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i> Processing...';
+        button.disabled = true;
+        
+        setTimeout(() => {
+            // Hide step 3 and show success screen
+            document.getElementById('step3').style.display = 'none';
+            document.getElementById('successScreen').style.display = 'block';
+            
+            // Update progress indicators to completed
+            document.querySelectorAll('.progress-step').forEach(step => {
+                step.classList.add('completed');
+                step.classList.remove('active');
+            });
+            
+            document.querySelectorAll('.progress-connector').forEach(connector => {
+                connector.classList.add('completed');
+                connector.classList.remove('active');
+            });
+            
+            // Scroll to success screen
+            document.getElementById('successScreen').scrollIntoView({ behavior: 'smooth' });
+        }, 2000);
+    }
+
+    // Event listeners
+    const loanRange = document.getElementById('loanAmountRange');
+    if (loanRange) {
+        loanRange.addEventListener('input', updateLoanDisplay);
+    }
+</script>
+
+</body>
+</html>

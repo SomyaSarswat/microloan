@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FIN-AID | Transparent EMI Calculator</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>body { font-family: 'Inter', sans-serif; }</style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+<nav class="bg-white shadow-md sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+        <h1 class="text-3xl font-extrabold bg-gradient-to-r from-pink-600 to-blue-600 bg-clip-text text-transparent tracking-tight">FIN-AID</h1>
+        <div class="space-x-8 font-medium text-gray-700">
+            <a href="index.html" class="hover:text-pink-600 transition duration-200">Home</a>
+            <a href="features.html" class="hover:text-pink-600 transition duration-200">Features</a>
+            <a href="dashboard.html" class="hover:text-pink-600 transition duration-200">Dashboard</a>
+            <a href="calculator.html" class="text-pink-600 border-b-2 border-pink-600 pb-1">Calculator</a>
+            <a href="loan-apply.html" class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition duration-200 shadow-md">Apply Now</a>
+        </div>
+    </div>
+</nav>
+
+<section class="py-12 bg-gradient-to-r from-pink-50 to-blue-50 text-center">
+    <h2 class="text-3xl font-bold text-gray-900">EMI & Interest <span class="text-pink-600">Calculator</span></h2>
+    <p class="mt-2 text-gray-700">Know your commitments clearly—no hidden fees, just transparent projections.</p>
+</section>
+
+<section class="max-w-4xl mx-auto px-6 py-12 grid lg:grid-cols-2 gap-8">
+    <div class="bg-white p-8 rounded-xl shadow-2xl space-y-6">
+        <h3 class="text-2xl font-bold text-blue-600 mb-4">Loan Details</h3>
+
+        <div>
+            <label class="block text-gray-700 font-medium mb-1">Loan Amount (P)</label>
+            <input type="number" id="loanAmount" value="30000" class="w-full border border-gray-300 rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-blue-400">
+        </div>
+
+        <div>
+            <label class="block text-gray-700 font-medium mb-1">Annual Interest Rate (R %)</label>
+            <input type="number" id="interestRate" value="12" step="0.1" class="w-full border border-gray-300 rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-blue-400">
+        </div>
+
+        <div>
+            <label class="block text-gray-700 font-medium mb-1">Loan Tenure (N - Months)</label>
+            <input type="number" id="tenure" value="12" class="w-full border border-gray-300 rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-blue-400">
+        </div>
+
+        <button onclick="calculateEMI()" class="w-full bg-pink-600 text-white py-3 rounded-lg font-extrabold hover:bg-pink-700 transition shadow-lg">Calculate Repayment</button>
+    </div>
+
+    <div class="bg-white p-8 rounded-xl shadow-2xl border-l-4 border-pink-500">
+        <h3 class="text-2xl font-bold text-pink-600 mb-4">Repayment Projection</h3>
+        <div id="result" class="space-y-4">
+            <div class="bg-gray-100 p-3 rounded-lg">
+                <p class="text-sm text-gray-600">Monthly EMI (Estimated)</p>
+                <p class="text-3xl font-bold text-pink-700" id="emiDisplay">₹ 2,661.34</p>
+            </div>
+            <div class="bg-gray-100 p-3 rounded-lg">
+                <p class="text-sm text-gray-600">Total Interest Payable</p>
+                <p class="text-xl font-bold text-gray-800" id="interestDisplay">₹ 1,936.08</p>
+            </div>
+            <div class="bg-gray-100 p-3 rounded-lg">
+                <p class="text-sm text-gray-600">Total Repayment Amount</p>
+                <p class="text-xl font-bold text-gray-800" id="totalPaymentDisplay">₹ 31,936.08</p>
+            </div>
+        </div>
+        <p class="mt-6 text-sm text-gray-500">
+            *This is an estimate. Final terms are set based on your Resilience Score and Skill Module status.
+        </p>
+    </div>
+</section>
+
+<script>
+    // Initial calculation on load
+    calculateEMI();
+
+    function calculateEMI() {
+        const P = parseFloat(document.getElementById('loanAmount').value);
+        const annualRate = parseFloat(document.getElementById('interestRate').value);
+        const N = parseFloat(document.getElementById('tenure').value);
+
+        // Input validation
+        if (isNaN(P) || isNaN(annualRate) || isNaN(N) || P <= 0 || annualRate <= 0 || N <= 0) {
+            document.getElementById('result').innerHTML = `<p class="text-red-500 text-center">Please enter valid loan details.</p>`;
+            return;
+        }
+
+        // Monthly rate (r)
+        const R = annualRate / (12 * 100); 
+
+        // EMI Calculation: M = P [ R(1 + R)^N ] / [ (1 + R)^N – 1]
+        const EMI = P * R * Math.pow(1 + R, N) / (Math.pow(1 + R, N) - 1);
+        const totalPayment = EMI * N;
+        const totalInterest = totalPayment - P;
+
+        document.getElementById('emiDisplay').textContent = `₹ ${EMI.toFixed(2).toLocaleString('en-IN')}`;
+        document.getElementById('interestDisplay').textContent = `₹ ${totalInterest.toFixed(2).toLocaleString('en-IN')}`;
+        document.getElementById('totalPaymentDisplay').textContent = `₹ ${totalPayment.toFixed(2).toLocaleString('en-IN')}`;
+    }
+</script>
+
+<footer class="bg-gray-900 text-white py-10 mt-12">
+    <div class="max-w-7xl mx-auto px-6 text-center">
+        <p class="text-gray-400">© 2025 FIN-AID. Credit that understands life. | Empowering women toward financial freedom.</p>
+    </div>
+</footer>
+
+</body>
+</html>

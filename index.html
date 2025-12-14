@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FIN-AID | Empowering Women Financially</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { 
+      font-family: 'Inter', sans-serif; 
+      scroll-behavior: smooth;
+    }
+    .gradient-border { 
+      border-image: linear-gradient(to right, #ec4899, #3b82f6) 1; 
+    }
+    .hover-lift { 
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); 
+    }
+    .hover-lift:hover { 
+      transform: translateY(-5px); 
+      box-shadow: 0 20px 40px rgba(236, 72, 153, 0.15); 
+    }
+    .hero-gradient {
+      background: linear-gradient(135deg, rgba(255, 241, 242, 0.95) 0%, rgba(239, 246, 255, 0.95) 100%);
+    }
+    .section-fade {
+      background: linear-gradient(to bottom, transparent, #f8fafc 10%, #f8fafc 90%, transparent);
+    }
+  </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+<!-- NAVBAR -->
+<nav class="bg-white shadow-md sticky top-0 z-50">
+  <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+    <h1 class="text-3xl font-extrabold bg-gradient-to-r from-pink-600 to-blue-600 bg-clip-text text-transparent tracking-tight">FIN-AID</h1>
+    <div class="space-x-8 font-medium text-gray-700">
+      <a href="index.html" class="text-pink-600 border-b-2 border-pink-600 pb-1">Home</a>
+      <a href="features.html" class="hover:text-pink-600 transition duration-200">Features</a>
+      <a href="dashboard.html" class="hover:text-pink-600 transition duration-200">Dashboard</a>
+      <a href="calculator.html" class="hover:text-pink-600 transition duration-200">Calculator</a>
+      <a href="loan-apply.html" class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition duration-200 shadow-md">Apply Now</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO SECTION WITH LADY PICTURE -->
+<section class="py-16 hero-gradient">
+  <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-12 items-center px-6">
+    <div>
+      <h2 class="text-5xl font-bold leading-tight text-gray-900">
+        Financial Freedom <br>
+        <span class="bg-gradient-to-r from-pink-600 to-blue-600 bg-clip-text text-transparent">For Every Woman</span>
+      </h2>
+      <p class="mt-6 text-gray-600 text-lg leading-relaxed">
+        FIN-AID combines micro-lending with business skill development and an AI-driven safety net. 
+        Access micro-loans, financial education, 24/7 AI support, and a powerful women's community — all in one place.
+      </p>
+      <div class="mt-8 flex flex-col sm:flex-row gap-4">
+        <a href="loan-apply.html" 
+           class="px-8 py-4 bg-gradient-to-r from-pink-600 to-blue-600 text-white text-lg font-semibold rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105">
+          Get Started Today →
+        </a>
+        <a href="#innovation" 
+           class="px-8 py-4 text-blue-600 text-lg font-semibold border-2 border-blue-600 rounded-xl hover:bg-blue-50 transition-all duration-300">
+          See Our Innovation
+        </a>
+      </div>
+    </div>
+    <div class="relative">
+      <img src="https://images.pexels.com/photos/1181519/pexels-photo-1181519.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1" 
+           class="rounded-2xl shadow-2xl w-full h-auto object-cover" 
+           alt="Woman entrepreneur smiling confidently">
+      <div class="absolute -bottom-4 -right-4 bg-white p-4 rounded-xl shadow-lg border border-gray-200">
+        <div class="flex items-center space-x-2">
+          <div class="w-3 h-3 bg-green-500 rounded-full animate-pulse"></div>
+          <span class="text-sm font-semibold text-gray-700">Live Support Available</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INNOVATION SECTION -->
+<section id="innovation" class="py-20 bg-white">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="text-center mb-12">
+      <span class="inline-block px-4 py-2 bg-pink-100 text-pink-700 rounded-full text-sm font-bold uppercase tracking-widest">
+        Core Differentiator
+      </span>
+      <h3 class="text-4xl font-extrabold text-gray-900 mt-4">Responsibility-Based Credit Pause (RBCP)</h3>
+      <p class="mt-4 text-gray-600 text-lg max-w-3xl mx-auto">
+        Unlike traditional lending that punishes life emergencies, FIN-AID provides an essential safety buffer for responsible women.
+      </p>
+    </div>
+    
+    <div class="grid md:grid-cols-2 gap-12 items-center">
+      <div class="space-y-6">
+        <div class="flex items-start space-x-4">
+          <div class="flex-shrink-0 w-12 h-12 bg-pink-100 rounded-xl flex items-center justify-center">
+            <span class="text-2xl text-pink-600">💖</span>
+          </div>
+          <div>
+            <h4 class="text-xl font-bold text-gray-900">Humane Approach</h4>
+            <p class="text-gray-600 mt-1">Prevents debt traps during family crises, health issues, or income loss with penalty-free EMI pauses.</p>
+          </div>
+        </div>
+        
+        <div class="flex items-start space-x-4">
+          <div class="flex-shrink-0 w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center">
+            <span class="text-2xl text-blue-600">🤖</span>
+          </div>
+          <div>
+            <h4 class="text-xl font-bold text-gray-900">AI-Powered Detection</h4>
+            <p class="text-gray-600 mt-1">Smart algorithms detect real financial stress patterns through transaction behavior and app engagement.</p>
+          </div>
+        </div>
+        
+        <div class="flex items-start space-x-4">
+          <div class="flex-shrink-0 w-12 h-12 bg-green-100 rounded-xl flex items-center justify-center">
+            <span class="text-2xl text-green-600">🏆</span>
+          </div>
+          <div>
+            <h4 class="text-xl font-bold text-gray-900">Reward-Based System</h4>
+            <p class="text-gray-600 mt-1">Earn higher safety buffers through consistent repayments, skill completion, and community participation.</p>
+          </div>
+        </div>
+      </div>
+      
+      <div class="bg-gradient-to-br from-blue-50 to-white p-8 rounded-2xl shadow-xl hover-lift border border-blue-100">
+        <h4 class="text-2xl font-bold text-gray-900 mb-6 text-center">How the Resilience Score Works</h4>
+        <div class="space-y-6">
+          <div>
+            <div class="flex justify-between text-lg font-semibold text-gray-700 mb-2">
+              <span>Resilience Score (R-Score)</span>
+              <span class="text-green-600">780 / 1000</span>
+            </div>
+            <div class="w-full bg-gray-200 rounded-full h-3">
+              <div class="bg-gradient-to-r from-pink-500 via-purple-500 to-blue-500 h-3 rounded-full" style="width: 78%;"></div>
+            </div>
+            <p class="mt-2 text-sm text-gray-500 text-center">
+              Higher engagement = Higher safety buffer during emergencies
+            </p>
+          </div>
+          
+          <div class="grid grid-cols-2 gap-4">
+            <div class="p-4 bg-gradient-to-br from-pink-50 to-white rounded-xl border border-pink-200 text-center">
+              <p class="text-2xl font-bold text-pink-600">800+</p>
+              <p class="text-sm font-medium text-gray-700">Tier 1</p>
+              <p class="text-xs text-gray-500">2-month pause</p>
+            </div>
+            <div class="p-4 bg-gradient-to-br from-blue-50 to-white rounded-xl border border-blue-200 text-center">
+              <p class="text-2xl font-bold text-blue-600">600-799</p>
+              <p class="text-sm font-medium text-gray-700">Tier 2</p>
+              <p class="text-xs text-gray-500">1-month pause</p>
+            </div>
+          </div>
+          
+          <p class="text-sm text-gray-600 text-center">
+            Your score determines penalty-free credit pause eligibility during verified emergencies.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- THREE PILLARS OF EMPOWERMENT -->
+<section class="py-20 section-fade">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="text-center mb-12">
+      <h3 class="text-4xl font-extrabold text-gray-900">Three Pillars of Empowerment</h3>
+      <p class="mt-4 text-gray-600 text-lg max-w-2xl mx-auto">
+        Our comprehensive approach combines financial access with education and technology
+      </p>
+    </div>
+    
+    <div class="grid sm:grid-cols-1 md:grid-cols-3 gap-8">
+      <div class="bg-white rounded-2xl shadow-xl p-8 border-t-4 border-pink-500 hover-lift">
+        <div class="w-16 h-16 bg-gradient-to-br from-pink-100 to-pink-50 rounded-2xl flex items-center justify-center mb-6">
+          <span class="text-3xl text-pink-600">💵</span>
+        </div>
+        <h4 class="text-2xl font-bold text-gray-900 mb-4">Micro-Loan Access</h4>
+        <p class="text-gray-600 leading-relaxed">
+          Fast, low-documentation loans (₹1k–₹50k) with instant eligibility checks using alternative data and mobile authentication.
+        </p>
+        <ul class="mt-6 space-y-3">
+          <li class="flex items-center text-sm">
+            <span class="w-2 h-2 bg-pink-500 rounded-full mr-3"></span>
+            <span>Quick disbursal within 24 hours</span>
+          </li>
+          <li class="flex items-center text-sm">
+            <span class="w-2 h-2 bg-pink-500 rounded-full mr-3"></span>
+            <span>Aadhaar & mobile verification</span>
+          </li>
+          <li class="flex items-center text-sm">
+            <span class="w-2 h-2 bg-pink-500 rounded-full mr-3"></span>
+            <span>Flexible repayment options</span>
+          </li>
+        </ul>
+        <a href="loan-apply.html" 
+           class="mt-8 inline-flex items-center text-pink-600 font-semibold hover:text-pink-700 group">
+          Apply Now 
+          <span class="ml-2 group-hover:translate-x-2 transition-transform">→</span>
+        </a>
+      </div>
+      
+      <div class="bg-white rounded-2xl shadow-xl p-8 border-t-4 border-blue-500 hover-lift">
+        <div class="w-16 h-16 bg-gradient-to-br from-blue-100 to-blue-50 rounded-2xl flex items-center justify-center mb-6">
+          <span class="text-3xl text-blue-600">💡</span>
+        </div>
+        <h4 class="text-2xl font-bold text-gray-900 mb-4">Skill-to-Credit Program</h4>
+        <p class="text-gray-600 leading-relaxed">
+          Mandatory skill modules linked to loan purpose. Skill completion unlocks better terms and direct marketplace connections.
+        </p>
+        <ul class="mt-6 space-y-3">
+          <li class="flex items-center text-sm">
+            <span class="w-2 h-2 bg-blue-500 rounded-full mr-3"></span>
+            <span>Tailoring, handicrafts, digital marketing</span>
+          </li>
+          <li class="flex items-center text-sm">
+            <span class="w-2 h-2 bg-blue-500 rounded-full mr-3"></span>
+            <span>Local language video tutorials</span>
+          </li>
+          <li class="flex items-center text-sm">
+            <span class="w-2 h-2 bg-blue-500 rounded-full mr-3"></span>
+            <span>Direct marketplace integration</span>
+          </li>
+        </ul>
+        <a href="features.html" 
+           class="mt-8 inline-flex items-center text-blue-600 font-semibold hover:text-blue-700 group">
+          Explore Skills 
+          <span class="ml-2 group-hover:translate-x-2 transition-transform">→</span>
+        </a>
+      </div>
+      
+      <div class="bg-white rounded-2xl shadow-xl p-8 border-t-4 border-green-500 hover-lift">
+        <div class="w-16 h-16 bg-gradient-to-br from-green-100 to-green-50 rounded-2xl flex items-center justify-center mb-6">
+          <span class="text-3xl text-green-600">🛡️</span>
+        </div>
+        <h4 class="text-2xl font-bold text-gray-900 mb-4">Advanced Dashboard</h4>
+        <p class="text-gray-600 leading-relaxed">
+          Unified dashboard for P&L tracking, EMI management, and AI-driven growth recommendations with bank-level security.
+        </p>
+        <ul class="mt-6 space-y-3">
+          <li class="flex items-center text-sm">
+            <span class="w-2 h-2 bg-green-500 rounded-full mr-3"></span>
+            <span>Real-time business insights</span>
+          </li>
+          <li class="flex items-center text-sm">
+            <span class="w-2 h-2 bg-green-500 rounded-full mr-3"></span>
+            <span>AI-powered recommendations</span>
+          </li>
+          <li class="flex items-center text-sm">
+            <span class="w-2 h-2 bg-green-500 rounded-full mr-3"></span>
+            <span>Financial health tracking</span>
+          </li>
+        </ul>
+        <a href="dashboard.html" 
+           class="mt-8 inline-flex items-center text-green-600 font-semibold hover:text-green-700 group">
+          View Dashboard 
+          <span class="ml-2 group-hover:translate-x-2 transition-transform">→</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMPREHENSIVE FEATURES -->
+<section class="py-20 bg-white">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="text-center mb-12">
+      <h3 class="text-4xl font-extrabold text-gray-900">All Core Features — At a Glance</h3>
+      <p class="mt-4 text-gray-600 text-lg max-w-2xl mx-auto">
+        Everything you need for financial growth and security in one powerful platform
+      </p>
+    </div>
+    
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <!-- First Row -->
+      <div class="bg-gradient-to-br from-pink-50 to-white p-6 rounded-2xl shadow-lg hover-lift border border-pink-100">
+        <div class="flex items-center mb-4">
+          <div class="w-10 h-10 bg-pink-100 rounded-xl flex items-center justify-center mr-4">
+            <span class="text-xl text-pink-600">💰</span>
+          </div>
+          <h4 class="text-xl font-bold text-gray-900">Micro-Loans</h4>
+        </div>
+        <p class="text-gray-600">Quick loans ₹1,000–₹50,000 with minimal documentation and instant approval.</p>
+      </div>
+      
+      <div class="bg-gradient-to-br from-blue-50 to-white p-6 rounded-2xl shadow-lg hover-lift border border-blue-100">
+        <div class="flex items-center mb-4">
+          <div class="w-10 h-10 bg-blue-100 rounded-xl flex items-center justify-center mr-4">
+            <span class="text-xl text-blue-600">🤖</span>
+          </div>
+          <h4 class="text-xl font-bold text-gray-900">AI Eligibility Check</h4>
+        </div>
+        <p class="text-gray-600">AI-powered verification using Aadhaar, mobile data, and alternative credit scoring.</p>
+      </div>
+      
+      <div class="bg-gradient-to-br from-purple-50 to-white p-6 rounded-2xl shadow-lg hover-lift border border-purple-100">
+        <div class="flex items-center mb-4">
+          <div class="w-10 h-10 bg-purple-100 rounded-xl flex items-center justify-center mr-4">
+            <span class="text-xl text-purple-600">📊</span>
+          </div>
+          <h4 class="text-xl font-bold text-gray-900">Loan Tracking</h4>
+        </div>
+        <p class="text-gray-600">Real-time tracking from application → review → approval → disbursement.</p>
+      </div>
+      
+      <!-- Second Row -->
+      <div class="bg-gradient-to-br from-green-50 to-white p-6 rounded-2xl shadow-lg hover-lift border border-green-100">
+        <div class="flex items-center mb-4">
+          <div class="w-10 h-10 bg-green-100 rounded-xl flex items-center justify-center mr-4">
+            <span class="text-xl text-green-600">🎓</span>
+          </div>
+          <h4 class="text-xl font-bold text-gray-900">Financial Literacy</h4>
+        </div>
+        <p class="text-gray-600">Interactive modules, videos, quizzes & budgeting training in local languages.</p>
+      </div>
+      
+      <div class="bg-gradient-to-br from-yellow-50 to-white p-6 rounded-2xl shadow-lg hover-lift border border-yellow-100">
+        <div class="flex items-center mb-4">
+          <div class="w-10 h-10 bg-yellow-100 rounded-xl flex items-center justify-center mr-4">
+            <span class="text-xl text-yellow-600">👭</span>
+          </div>
+          <h4 class="text-xl font-bold text-gray-900">Women Community</h4>
+        </div>
+        <p class="text-gray-600">Peer discussions, SHG groups, success stories, and support networks.</p>
+      </div>
+      
+      <div class="bg-gradient-to-br from-red-50 to-white p-6 rounded-2xl shadow-lg hover-lift border border-red-100">
+        <div class="flex items-center mb-4">
+          <div class="w-10 h-10 bg-red-100 rounded-xl flex items-center justify-center mr-4">
+            <span class="text-xl text-red-600">🧮</span>
+          </div>
+          <h4 class="text-xl font-bold text-gray-900">EMI Calculator</h4>
+        </div>
+        <p class="text-gray-600">Instant EMI & interest calculation with transparent breakdowns.</p>
+      </div>
+    </div>
+    
+    <!-- Additional Features Row -->
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-6">
+      <div class="bg-gradient-to-br from-pink-50/50 to-white p-6 rounded-2xl shadow-lg hover-lift border border-pink-200">
+        <div class="flex items-center mb-4">
+          <div class="w-10 h-10 bg-pink-50 rounded-xl flex items-center justify-center mr-4">
+            <span class="text-xl text-pink-500">🛡️</span>
+          </div>
+          <h4 class="text-xl font-bold text-gray-900">RBCP Safety Net</h4>
+        </div>
+        <p class="text-gray-600">1-2 month penalty-free EMI pause during emergencies based on Resilience Score.</p>
+      </div>
+      
+      <div class="bg-gradient-to-br from-blue-50/50 to-white p-6 rounded-2xl shadow-lg hover-lift border border-blue-200">
+        <div class="flex items-center mb-4">
+          <div class="w-10 h-10 bg-blue-50 rounded-xl flex items-center justify-center mr-4">
+            <span class="text-xl text-blue-500">🏪</span>
+          </div>
+          <h4 class="text-xl font-bold text-gray-900">Skill Marketplace</h4>
+        </div>
+        <p class="text-gray-600">Direct connection to local marketplaces after skill completion for income generation.</p>
+      </div>
+      
+      <div class="bg-gradient-to-br from-green-50/50 to-white p-6 rounded-2xl shadow-lg hover-lift border border-green-200">
+        <div class="flex items-center mb-4">
+          <div class="w-10 h-10 bg-green-50 rounded-xl flex items-center justify-center mr-4">
+            <span class="text-xl text-green-500">💬</span>
+          </div>
+          <h4 class="text-xl font-bold text-gray-900">AI Chat Support</h4>
+        </div>
+        <p class="text-gray-600">24/7 multilingual chatbot assistance for loan guidance and financial queries.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VALUE PROPOSITION -->
+<section class="py-20 bg-gradient-to-r from-pink-600 to-blue-600 text-white">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="text-center mb-12">
+      <h3 class="text-4xl font-bold">Our Core Value Proposition</h3>
+      <p class="mt-4 text-white/90 text-lg max-w-2xl mx-auto">
+        Transforming financial services with empathy and innovation
+      </p>
+    </div>
+    
+    <div class="grid md:grid-cols-3 gap-8">
+      <div class="bg-white/10 backdrop-blur-sm p-8 rounded-2xl border border-white/20 hover:bg-white/15 transition-all duration-300">
+        <div class="w-16 h-16 bg-white/20 rounded-2xl flex items-center justify-center mb-6 mx-auto">
+          <span class="text-2xl">⚠️</span>
+        </div>
+        <h4 class="text-2xl font-bold mb-4 text-center">Traditional Fintech</h4>
+        <p class="text-white/90 text-center">
+          Punishes borrowers for life emergencies with penalties, harassment, and permanent credit damage.
+        </p>
+      </div>
+      
+      <div class="bg-white/10 backdrop-blur-sm p-8 rounded-2xl border border-white/20 hover:bg-white/15 transition-all duration-300">
+        <div class="w-16 h-16 bg-white/20 rounded-2xl flex items-center justify-center mb-6 mx-auto">
+          <span class="text-2xl">✨</span>
+        </div>
+        <h4 class="text-2xl font-bold mb-4 text-center">FIN-AID</h4>
+        <p class="text-white/90 text-center">
+          Empowers responsible women with financial support, skill growth, and real-time business tracking.
+        </p>
+      </div>
+      
+      <div class="bg-white/10 backdrop-blur-sm p-8 rounded-2xl border border-white/20 hover:bg-white/15 transition-all duration-300">
+        <div class="w-16 h-16 bg-white/20 rounded-2xl flex items-center justify-center mb-6 mx-auto">
+          <span class="text-2xl">💫</span>
+        </div>
+        <h4 class="text-2xl font-bold mb-4 text-center">Our Promise</h4>
+        <p class="text-3xl font-bold italic text-center">
+          "Credit that understands life."
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="py-20 bg-white">
+  <div class="max-w-7xl mx-auto px-6 text-center">
+    <div class="bg-gradient-to-br from-pink-50 to-blue-50 p-12 rounded-3xl border border-gray-200 shadow-lg">
+      <h3 class="text-4xl font-bold text-gray-900">Start Your Journey Towards Financial Independence</h3>
+      <p class="mt-6 text-gray-600 text-lg max-w-2xl mx-auto">
+        Join thousands of women who have transformed their financial lives with FIN-AID's comprehensive ecosystem of support, education, and empowerment.
+      </p>
+      <div class="mt-10 flex flex-col sm:flex-row justify-center gap-6">
+        <a href="loan-apply.html" 
+           class="px-10 py-4 bg-gradient-to-r from-pink-600 to-blue-600 text-white text-lg font-semibold rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105">
+          Apply for a Loan →
+        </a>
+        <a href="features.html" 
+           class="px-10 py-4 bg-white text-blue-600 text-lg font-semibold border-2 border-blue-600 rounded-xl hover:bg-blue-50 transition-all duration-300">
+          Explore All Features
+        </a>
+      </div>
+      <p class="mt-8 text-sm text-gray-500">
+        No hidden charges • Complete transparency • Women-led support team
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="bg-gray-900 text-white py-10">
+  <div class="max-w-7xl mx-auto px-6 text-center">
+    <p class="text-gray-400">© 2025 FIN-AID. Credit that understands life. | Empowering women toward financial freedom.</p>
+  </div>
+</footer>
+
+</body>
+</html>

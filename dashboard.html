@@ -1,0 +1,1158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FIN-AID | Financial Intelligence Dashboard</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-pink: #ec4899;
+            --primary-blue: #3b82f6;
+            --primary-gradient: linear-gradient(135deg, #ec4899 0%, #3b82f6 100%);
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #f8fafc 0%, #fdf2f8 100%);
+            min-height: 100vh;
+        }
+        
+        .glass-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 
+                0 4px 20px rgba(0, 0, 0, 0.05),
+                0 0 0 1px rgba(236, 72, 153, 0.05);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .glass-card:hover {
+            box-shadow: 
+                0 10px 40px rgba(236, 72, 153, 0.15),
+                0 0 0 1px rgba(59, 130, 246, 0.1);
+            transform: translateY(-3px);
+        }
+        
+        .gradient-text {
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .metric-card {
+            border-left: 4px solid;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .metric-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--primary-gradient);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .metric-card:hover::before {
+            opacity: 1;
+        }
+        
+        .notification-badge {
+            position: absolute;
+            top: -6px;
+            right: -6px;
+            width: 22px;
+            height: 22px;
+            background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+            border-radius: 50%;
+            color: white;
+            font-size: 10px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 8px rgba(239, 68, 68, 0.3);
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        .ai-insight {
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.08) 0%, rgba(236, 72, 153, 0.08) 100%);
+            border-left: 4px solid;
+            border-image: var(--primary-gradient) 1;
+            padding: 1.25rem;
+            border-radius: 0.75rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .ai-insight::before {
+            content: "🤖";
+            position: absolute;
+            right: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1.5rem;
+            opacity: 0.2;
+        }
+        
+        .progress-ring {
+            transform: rotate(-90deg);
+            transform-origin: 50% 50%;
+        }
+        
+        .progress-ring-circle {
+            stroke-dasharray: 283;
+            stroke-dashoffset: 283;
+            transition: stroke-dashoffset 1.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+            stroke-linecap: round;
+        }
+        
+        .sparkline {
+            height: 50px;
+        }
+        
+        .status-indicator {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            margin-right: 8px;
+            box-shadow: 0 0 8px currentColor;
+        }
+        
+        .status-active { 
+            background-color: #10b981; 
+            animation: glow-green 2s infinite;
+        }
+        
+        .status-warning { 
+            background-color: #f59e0b; 
+            animation: glow-yellow 2s infinite;
+        }
+        
+        .status-inactive { 
+            background-color: #6b7280; 
+        }
+        
+        @keyframes glow-green {
+            0%, 100% { box-shadow: 0 0 8px #10b981; }
+            50% { box-shadow: 0 0 16px #10b981; }
+        }
+        
+        @keyframes glow-yellow {
+            0%, 100% { box-shadow: 0 0 8px #f59e0b; }
+            50% { box-shadow: 0 0 16px #f59e0b; }
+        }
+        
+        .feature-card {
+            background: white;
+            border-radius: 1.25rem;
+            box-shadow: 0 6px 24px rgba(0, 0, 0, 0.06);
+            border: 1px solid rgba(0, 0, 0, 0.03);
+            transition: all 0.3s ease;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 32px rgba(236, 72, 153, 0.12);
+        }
+        
+        .tab-button {
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .tab-button::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 3px;
+            background: var(--primary-gradient);
+            transition: width 0.3s ease;
+            border-radius: 3px 3px 0 0;
+        }
+        
+        .tab-button:hover::after,
+        .tab-button.active::after {
+            width: 100%;
+        }
+        
+        .gradient-button {
+            background: var(--primary-gradient);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .gradient-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.7s ease;
+        }
+        
+        .gradient-button:hover::before {
+            left: 100%;
+        }
+        
+        .transaction-item {
+            transition: all 0.3s ease;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        }
+        
+        .transaction-item:hover {
+            background: rgba(0, 0, 0, 0.02);
+            transform: translateX(4px);
+        }
+        
+        .scheme-card {
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .scheme-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: var(--primary-gradient);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .scheme-card:hover::before {
+            opacity: 1;
+        }
+        
+        .scheme-card:hover {
+            transform: translateX(4px);
+        }
+        
+        /* Fix for the spacing issue */
+        .right-column {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+        
+        /* Enhanced data visualization */
+        .chart-container {
+            position: relative;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.9) 0%, rgba(248, 250, 252, 0.9) 100%);
+            border-radius: 1rem;
+            padding: 1.5rem;
+            border: 1px solid rgba(0, 0, 0, 0.03);
+        }
+        
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: rgba(0, 0, 0, 0.02);
+            border-radius: 10px;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary-gradient);
+            border-radius: 10px;
+        }
+        
+        /* Loading animation for charts */
+        @keyframes shimmer {
+            0% { background-position: -200px 0; }
+            100% { background-position: 200px 0; }
+        }
+        
+        .shimmer {
+            background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+            background-size: 200px 100%;
+            animation: shimmer 1.5s infinite;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+<!-- Navigation - Synchronized with other pages -->
+<nav class="bg-white shadow-xl sticky top-0 z-50 border-b border-gray-100">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+        <h1 class="text-3xl font-extrabold bg-gradient-to-r from-pink-600 to-blue-600 bg-clip-text text-transparent tracking-tight">FIN-AID</h1>
+        <div class="space-x-8 font-medium text-gray-700">
+            <a href="index.html" class="hover:text-pink-600 transition duration-300 hover:scale-105">Home</a>
+            <a href="features.html" class="hover:text-pink-600 transition duration-300 hover:scale-105">Features</a>
+            <a href="dashboard.html" class="text-pink-600 border-b-2 border-pink-600 pb-1 font-semibold">Dashboard</a>
+            <a href="calculator.html" class="hover:text-pink-600 transition duration-300 hover:scale-105">Calculator</a>
+            <a href="loan-apply.html" class="gradient-button px-5 py-2.5 text-white rounded-xl font-semibold shadow-lg hover:shadow-xl transform hover:scale-105">
+                Apply Now
+            </a>
+        </div>
+    </div>
+</nav>
+
+<!-- Dashboard Header -->
+<div class="relative overflow-hidden py-10">
+    <div class="absolute inset-0 bg-gradient-to-r from-pink-500/5 via-blue-500/5 to-purple-500/5"></div>
+    <div class="absolute top-0 right-0 w-64 h-64 bg-pink-300/10 rounded-full blur-3xl"></div>
+    <div class="absolute bottom-0 left-0 w-64 h-64 bg-blue-300/10 rounded-full blur-3xl"></div>
+    
+    <div class="max-w-7xl mx-auto px-6 relative">
+        <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
+            <div class="flex-1">
+                <h1 class="text-4xl font-bold text-gray-900 mb-3">Financial Intelligence Dashboard</h1>
+                <p class="text-gray-600 text-lg">
+                    Welcome back, <span class="font-semibold text-pink-600">Priya Sharma</span>! Track your financial health and business growth in real-time.
+                </p>
+            </div>
+            <div class="flex items-center space-x-4">
+                <div class="relative">
+                    <button id="notifications-btn" class="p-3 text-gray-600 hover:text-pink-600 relative transition-all duration-300 hover:bg-pink-50 rounded-xl">
+                        <i class="fas fa-bell text-xl"></i>
+                        <span class="notification-badge">3</span>
+                    </button>
+                    <!-- Notifications dropdown -->
+                    <div id="notifications-dropdown" class="hidden absolute right-0 mt-2 w-72 bg-white rounded-xl shadow-2xl z-50 border border-gray-200">
+                        <div class="p-4 border-b border-gray-100 bg-gradient-to-r from-pink-50 to-blue-50">
+                            <p class="font-bold text-gray-900">Notifications</p>
+                        </div>
+                        <div class="max-h-64 overflow-y-auto">
+                            <div class="p-4 hover:bg-gray-50/80 border-b border-gray-100 transition-colors cursor-pointer">
+                                <div class="flex items-start space-x-3">
+                                    <div class="w-10 h-10 bg-red-100 rounded-xl flex items-center justify-center flex-shrink-0">
+                                        <i class="fas fa-credit-card text-red-600"></i>
+                                    </div>
+                                    <div>
+                                        <p class="font-semibold text-gray-900">EMI Payment Due</p>
+                                        <p class="text-sm text-gray-500 mt-1">Your EMI of ₹4,500 is due in 3 days</p>
+                                        <span class="inline-block mt-2 text-xs bg-red-100 text-red-700 px-2 py-1 rounded-full">Action Required</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="p-4 hover:bg-gray-50/80 border-b border-gray-100 transition-colors cursor-pointer">
+                                <div class="flex items-start space-x-3">
+                                    <div class="w-10 h-10 bg-green-100 rounded-xl flex items-center justify-center flex-shrink-0">
+                                        <i class="fas fa-graduation-cap text-green-600"></i>
+                                    </div>
+                                    <div>
+                                        <p class="font-semibold text-gray-900">Skill Course Progress</p>
+                                        <p class="text-sm text-gray-500 mt-1">Complete your tailoring module for bonus</p>
+                                        <span class="inline-block mt-2 text-xs bg-green-100 text-green-700 px-2 py-1 rounded-full">90% Complete</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="p-4 hover:bg-gray-50/80 transition-colors cursor-pointer">
+                                <div class="flex items-start space-x-3">
+                                    <div class="w-10 h-10 bg-blue-100 rounded-xl flex items-center justify-center flex-shrink-0">
+                                        <i class="fas fa-store text-blue-600"></i>
+                                    </div>
+                                    <div>
+                                        <p class="font-semibold text-gray-900">Marketplace Update</p>
+                                        <p class="text-sm text-gray-500 mt-1">2 new orders received</p>
+                                        <span class="inline-block mt-2 text-xs bg-blue-100 text-blue-700 px-2 py-1 rounded-full">+₹2,500</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <button class="gradient-button px-6 py-3 text-white rounded-xl font-semibold shadow-lg hover:shadow-xl transform hover:scale-105 flex items-center space-x-2">
+                    <i class="fas fa-download"></i>
+                    <span>Export Report</span>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Main Dashboard Content -->
+<div class="max-w-7xl mx-auto px-6 pb-12">
+    
+    <!-- Top Metrics Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+        
+        <!-- Resilience Score Card -->
+        <div class="glass-card metric-card border-l-pink-600 rounded-2xl p-6 relative">
+            <div class="absolute top-4 right-4">
+                <span class="text-xs font-semibold bg-pink-100 text-pink-700 px-3 py-1 rounded-full">Tier 1</span>
+            </div>
+            <div class="flex justify-between items-start">
+                <div>
+                    <p class="text-sm font-medium text-gray-500 uppercase tracking-wider mb-3">Resilience Score</p>
+                    <div class="flex items-end">
+                        <p class="text-4xl font-bold text-gray-900">812</p>
+                        <span class="ml-3 px-3 py-1 bg-gradient-to-r from-green-100 to-emerald-100 text-green-700 text-xs font-bold rounded-full flex items-center">
+                            <i class="fas fa-arrow-up mr-1 animate-bounce"></i>+12
+                        </span>
+                    </div>
+                    <p class="text-xs text-gray-500 mt-3">RBCP Active • Excellent Standing</p>
+                </div>
+                <div class="relative w-20 h-20">
+                    <svg class="w-full h-full" viewBox="0 0 100 100">
+                        <circle cx="50" cy="50" r="45" fill="none" stroke="#f3f4f6" stroke-width="8"/>
+                        <circle class="progress-ring-circle" cx="50" cy="50" r="45" fill="none" 
+                                stroke="url(#scoreGradient)" stroke-width="8"
+                                stroke-dasharray="283" stroke-dashoffset="56.6"/>
+                        <defs>
+                            <linearGradient id="scoreGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                                <stop offset="0%" stop-color="#ec4899" />
+                                <stop offset="100%" stop-color="#3b82f6" />
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                    <span class="absolute inset-0 flex items-center justify-center text-xl font-bold text-gray-900">81%</span>
+                </div>
+            </div>
+            <div class="mt-6">
+                <div class="flex justify-between text-sm text-gray-600 mb-2">
+                    <span>Next Tier: 900</span>
+                    <span class="font-semibold text-pink-600">Better Terms</span>
+                </div>
+                <div class="w-full bg-gray-200 rounded-full h-2.5 overflow-hidden">
+                    <div class="bg-gradient-to-r from-pink-600 to-blue-600 h-2.5 rounded-full" style="width: 81%"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Active Loan -->
+        <div class="glass-card metric-card border-l-blue-600 rounded-2xl p-6">
+            <div class="flex justify-between items-start">
+                <div class="flex-1">
+                    <p class="text-sm font-medium text-gray-500 uppercase tracking-wider mb-3">Active Loan</p>
+                    <div class="flex items-end space-x-2">
+                        <p class="text-4xl font-bold text-gray-900">₹28,450</p>
+                        <span class="status-indicator status-active"></span>
+                    </div>
+                    <p class="text-xs text-gray-500 mt-3">FIN879 • 12.5% APR • 7 Months Remaining</p>
+                </div>
+                <div class="text-blue-600">
+                    <i class="fas fa-hand-holding-usd text-3xl opacity-80"></i>
+                </div>
+            </div>
+            <div class="mt-6 p-4 bg-gradient-to-r from-blue-50 to-blue-100/50 rounded-xl">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-sm text-gray-600">Next EMI</p>
+                        <p class="text-2xl font-bold text-gray-900">₹4,500</p>
+                        <p class="text-xs text-gray-500">Due: Jan 15, 2025</p>
+                    </div>
+                    <button class="gradient-button px-5 py-2.5 text-white font-medium rounded-lg shadow hover:shadow-lg transform hover:scale-105">
+                        Pay Now
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Monthly Performance -->
+        <div class="glass-card metric-card border-l-green-500 rounded-2xl p-6">
+            <div class="flex justify-between items-start">
+                <div>
+                    <p class="text-sm font-medium text-gray-500 uppercase tracking-wider mb-3">Monthly Performance</p>
+                    <p class="text-4xl font-bold text-gray-900">₹15,200</p>
+                    <p class="text-xs text-gray-500 mt-3">Net Profit (Dec 2024)</p>
+                </div>
+                <div class="text-green-500">
+                    <i class="fas fa-chart-line text-3xl opacity-80"></i>
+                </div>
+            </div>
+            <div class="mt-6">
+                <div class="flex items-center mb-4">
+                    <span class="text-green-600 font-bold flex items-center text-lg">
+                        <i class="fas fa-arrow-up mr-2"></i> 18.5%
+                    </span>
+                    <span class="text-gray-500 text-sm ml-3">vs last month</span>
+                </div>
+                <div class="sparkline">
+                    <canvas id="profitSparkline"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- RBCP Status -->
+        <div class="glass-card metric-card border-l-purple-600 rounded-2xl p-6">
+            <div class="flex justify-between items-start">
+                <div>
+                    <p class="text-sm font-medium text-gray-500 uppercase tracking-wider mb-3">RBCP Status</p>
+                    <p class="text-3xl font-bold text-gray-900">Available</p>
+                    <p class="text-xs text-gray-500 mt-3">2 Months Emergency Buffer</p>
+                </div>
+                <div class="text-purple-600">
+                    <i class="fas fa-shield-alt text-3xl opacity-80"></i>
+                </div>
+            </div>
+            <div class="mt-6">
+                <div class="flex items-center justify-between mb-4">
+                    <span class="text-sm font-semibold text-gray-700">Safety Net</span>
+                    <span class="text-xs bg-gradient-to-r from-green-100 to-emerald-100 text-green-700 px-3 py-1.5 rounded-full font-bold">ACTIVE</span>
+                </div>
+                <p class="text-sm text-gray-600 mb-4">Based on your 12-month perfect repayment history</p>
+                <button class="w-full text-sm text-purple-600 font-semibold hover:text-purple-700 transition flex items-center justify-center group">
+                    View RBCP Policy 
+                    <i class="fas fa-arrow-right ml-2 group-hover:translate-x-1 transition-transform"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content Grid -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        
+        <!-- Left Column (2/3 width) -->
+        <div class="lg:col-span-2 space-y-8">
+            
+            <!-- Business Performance Chart -->
+            <div class="feature-card p-6">
+                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-8 gap-4">
+                    <div>
+                        <h3 class="text-2xl font-bold text-gray-900">Business Performance</h3>
+                        <p class="text-gray-500 text-sm mt-1">Last 6 months revenue & profit analysis</p>
+                    </div>
+                    <div class="flex space-x-3">
+                        <div class="relative">
+                            <select class="appearance-none text-sm border border-gray-300 rounded-xl px-4 py-2.5 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 pr-10">
+                                <option>Last 6 Months</option>
+                                <option>Last Year</option>
+                                <option>Year to Date</option>
+                            </select>
+                            <i class="fas fa-chevron-down absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+                        </div>
+                        <button class="text-sm text-blue-600 font-semibold hover:text-blue-700 transition flex items-center">
+                            <i class="fas fa-filter mr-2"></i> Filter
+                        </button>
+                    </div>
+                </div>
+                <div class="h-80 chart-container">
+                    <canvas id="businessChart"></canvas>
+                </div>
+                <div class="ai-insight mt-8">
+                    <span class="font-bold text-gray-900">AI Insight:</span> Revenue growth is steady at 15% MoM. Consider optimizing supplier costs to improve net margin from 28% to 35%.
+                </div>
+            </div>
+
+            <!-- Skill-to-Credit Progress -->
+            <div class="feature-card p-6">
+                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-8 gap-4">
+                    <div>
+                        <h3 class="text-2xl font-bold text-gray-900">Skill-to-Credit Progress</h3>
+                        <p class="text-gray-500 text-sm mt-1">Complete skills to unlock better loan terms</p>
+                    </div>
+                    <div class="flex items-center">
+                        <div class="relative">
+                            <div class="w-16 h-16 rounded-full border-4 border-pink-100 flex items-center justify-center">
+                                <span class="text-xl font-bold text-pink-600">90%</span>
+                            </div>
+                            <div class="absolute inset-0 rounded-full border-4 border-transparent border-t-pink-600 animate-spin" style="animation-duration: 3s;"></div>
+                        </div>
+                        <span class="ml-4 px-4 py-2 bg-pink-100 text-pink-700 text-sm font-bold rounded-full">Tier 1</span>
+                    </div>
+                </div>
+                
+                <!-- Skill Progress Bars -->
+                <div class="space-y-6">
+                    <div>
+                        <div class="flex justify-between items-center mb-3">
+                            <div class="flex items-center space-x-3">
+                                <div class="w-10 h-10 bg-pink-100 rounded-xl flex items-center justify-center">
+                                    <i class="fas fa-scissors text-pink-600"></i>
+                                </div>
+                                <span class="font-semibold text-gray-900">Advanced Tailoring Techniques</span>
+                            </div>
+                            <span class="text-lg font-bold text-pink-600">90%</span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-3 overflow-hidden">
+                            <div class="bg-gradient-to-r from-pink-500 to-pink-600 h-3 rounded-full relative" style="width: 90%">
+                                <div class="absolute inset-0 bg-gradient-to-r from-transparent to-white/20 animate-pulse"></div>
+                            </div>
+                        </div>
+                        <p class="text-sm text-gray-500 mt-2">Complete to unlock marketplace connection and 1% interest reduction</p>
+                    </div>
+                    
+                    <div>
+                        <div class="flex justify-between items-center mb-3">
+                            <div class="flex items-center space-x-3">
+                                <div class="w-10 h-10 bg-blue-100 rounded-xl flex items-center justify-center">
+                                    <i class="fas fa-bullhorn text-blue-600"></i>
+                                </div>
+                                <span class="font-semibold text-gray-900">Digital Marketing Fundamentals</span>
+                            </div>
+                            <span class="text-lg font-bold text-blue-600">45%</span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-3 overflow-hidden">
+                            <div class="bg-gradient-to-r from-blue-500 to-blue-600 h-3 rounded-full relative" style="width: 45%">
+                                <div class="absolute inset-0 bg-gradient-to-r from-transparent to-white/20 animate-pulse"></div>
+                            </div>
+                        </div>
+                        <p class="text-sm text-gray-500 mt-2">Complete for better business visibility and customer reach</p>
+                    </div>
+                </div>
+                
+                <!-- Action Buttons -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-8">
+                    <button class="gradient-button px-6 py-3.5 text-white font-semibold rounded-xl shadow-lg hover:shadow-xl transform hover:scale-[1.02] flex items-center justify-center space-x-2">
+                        <i class="fas fa-play-circle"></i>
+                        <span>Continue Learning</span>
+                    </button>
+                    <button class="px-6 py-3.5 bg-gradient-to-r from-blue-500 to-blue-600 text-white font-semibold rounded-xl shadow-lg hover:shadow-xl transform hover:scale-[1.02] flex items-center justify-center space-x-2">
+                        <i class="fas fa-store"></i>
+                        <span>Access Marketplace</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Column (1/3 width) - Fixed spacing -->
+        <div class="right-column">
+            
+            <!-- Quick Actions -->
+            <div class="feature-card p-6">
+                <h3 class="text-xl font-bold text-gray-900 mb-6">Quick Actions</h3>
+                <div class="space-y-4">
+                    <button class="w-full p-4 bg-gradient-to-r from-blue-50 to-blue-100/50 border border-blue-200 rounded-xl text-left hover:bg-blue-100/70 transition-all duration-300 flex items-center hover:translate-x-1">
+                        <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-blue-500 to-blue-600 flex items-center justify-center mr-4 shadow-lg">
+                            <i class="fas fa-file-invoice-dollar text-white text-xl"></i>
+                        </div>
+                        <div>
+                            <p class="font-semibold text-gray-900">Apply Top-Up Loan</p>
+                            <p class="text-sm text-gray-600">Up to ₹25,000 instant</p>
+                        </div>
+                    </button>
+                    
+                    <button class="w-full p-4 bg-gradient-to-r from-green-50 to-green-100/50 border border-green-200 rounded-xl text-left hover:bg-green-100/70 transition-all duration-300 flex items-center hover:translate-x-1">
+                        <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-green-500 to-green-600 flex items-center justify-center mr-4 shadow-lg">
+                            <i class="fas fa-hand-holding-heart text-white text-xl"></i>
+                        </div>
+                        <div>
+                            <p class="font-semibold text-gray-900">Request RBCP</p>
+                            <p class="text-sm text-gray-600">Emergency EMI pause</p>
+                        </div>
+                    </button>
+                    
+                    <button class="w-full p-4 bg-gradient-to-r from-purple-50 to-purple-100/50 border border-purple-200 rounded-xl text-left hover:bg-purple-100/70 transition-all duration-300 flex items-center hover:translate-x-1">
+                        <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-purple-500 to-purple-600 flex items-center justify-center mr-4 shadow-lg">
+                            <i class="fas fa-robot text-white text-xl"></i>
+                        </div>
+                        <div>
+                            <p class="font-semibold text-gray-900">AI Financial Advisor</p>
+                            <p class="text-sm text-gray-600">Personalized insights</p>
+                        </div>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Recent Transactions -->
+            <div class="feature-card p-6">
+                <div class="flex justify-between items-center mb-6">
+                    <h3 class="text-xl font-bold text-gray-900">Recent Transactions</h3>
+                    <a href="#" class="text-sm text-blue-600 font-semibold hover:text-blue-700 transition flex items-center group">
+                        View All 
+                        <i class="fas fa-arrow-right ml-1 group-hover:translate-x-1 transition-transform"></i>
+                    </a>
+                </div>
+                
+                <div class="space-y-3">
+                    <div class="transaction-item p-3 rounded-lg">
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center">
+                                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-green-100 to-emerald-100 flex items-center justify-center mr-3">
+                                    <i class="fas fa-rupee-sign text-green-600"></i>
+                                </div>
+                                <div>
+                                    <p class="font-medium text-gray-900">Marketplace Sale</p>
+                                    <p class="text-xs text-gray-500">Today, 10:30 AM</p>
+                                </div>
+                            </div>
+                            <span class="font-bold text-green-600 text-lg">+₹2,500</span>
+                        </div>
+                    </div>
+                    
+                    <div class="transaction-item p-3 rounded-lg">
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center">
+                                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-red-100 to-rose-100 flex items-center justify-center mr-3">
+                                    <i class="fas fa-credit-card text-red-600"></i>
+                                </div>
+                                <div>
+                                    <p class="font-medium text-gray-900">EMI Payment</p>
+                                    <p class="text-xs text-gray-500">Dec 15, 2024</p>
+                                </div>
+                            </div>
+                            <span class="font-bold text-red-600 text-lg">-₹4,500</span>
+                        </div>
+                    </div>
+                    
+                    <div class="p-3 rounded-lg">
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center">
+                                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-100 to-indigo-100 flex items-center justify-center mr-3">
+                                    <i class="fas fa-graduation-cap text-blue-600"></i>
+                                </div>
+                                <div>
+                                    <p class="font-medium text-gray-900">Skill Course</p>
+                                    <p class="text-xs text-gray-500">Dec 10, 2024</p>
+                                </div>
+                            </div>
+                            <span class="font-bold text-blue-600 text-lg">Free</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Available Schemes -->
+            <div class="feature-card p-6">
+                <div class="flex justify-between items-center mb-6">
+                    <h3 class="text-xl font-bold text-gray-900">Available Schemes</h3>
+                    <a href="#" class="text-sm text-blue-600 font-semibold hover:text-blue-700 transition">See All</a>
+                </div>
+                
+                <div class="space-y-4">
+                    <div class="scheme-card p-4 bg-gradient-to-br from-yellow-50 to-amber-50/50 rounded-xl border border-yellow-200 hover:shadow-md">
+                        <div class="flex items-start">
+                            <div class="w-10 h-10 bg-yellow-100 rounded-xl flex items-center justify-center mr-3 flex-shrink-0">
+                                <i class="fas fa-certificate text-yellow-600"></i>
+                            </div>
+                            <div class="flex-1">
+                                <p class="font-semibold text-gray-900">Mudra Shishu Loan</p>
+                                <p class="text-sm text-gray-600 mt-1">Eligible for ₹50,000 expansion with reduced interest rates</p>
+                                <button class="mt-3 text-sm text-yellow-700 font-semibold hover:text-yellow-800 transition flex items-center group">
+                                    Check Eligibility 
+                                    <i class="fas fa-arrow-right ml-2 group-hover:translate-x-1 transition-transform"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="scheme-card p-4 bg-gradient-to-br from-indigo-50 to-purple-50/50 rounded-xl border border-indigo-200 hover:shadow-md">
+                        <div class="flex items-start">
+                            <div class="w-10 h-10 bg-indigo-100 rounded-xl flex items-center justify-center mr-3 flex-shrink-0">
+                                <i class="fas fa-female text-indigo-600"></i>
+                            </div>
+                            <div class="flex-1">
+                                <p class="font-semibold text-gray-900">Women Entrepreneur</p>
+                                <p class="text-sm text-gray-600 mt-1">2% interest subsidy and priority processing available</p>
+                                <button class="mt-3 text-sm text-indigo-700 font-semibold hover:text-indigo-800 transition flex items-center group">
+                                    Learn More 
+                                    <i class="fas fa-arrow-right ml-2 group-hover:translate-x-1 transition-transform"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Financial Insights Tabs -->
+    <div class="mt-8">
+        <div class="feature-card p-6">
+            <!-- Tabs Navigation -->
+            <div class="flex border-b border-gray-200 mb-6">
+                <button class="tab-button px-8 py-3 font-semibold text-gray-600 hover:text-pink-600 transition flex items-center" data-tab="financial">
+                    <i class="fas fa-chart-pie mr-3"></i>Financial Insights
+                </button>
+                <button class="tab-button px-8 py-3 font-semibold text-gray-600 hover:text-blue-600 transition flex items-center" data-tab="loan">
+                    <i class="fas fa-file-invoice mr-3"></i>Loan Management
+                </button>
+                <button class="tab-button px-8 py-3 font-semibold text-gray-600 hover:text-green-600 transition flex items-center" data-tab="growth">
+                    <i class="fas fa-seedling mr-3"></i>Growth Opportunities
+                </button>
+            </div>
+            
+            <!-- Tab Content -->
+            <div class="pt-2">
+                <div id="tab-content-financial" class="tab-content active">
+                    <div class="grid md:grid-cols-3 gap-6">
+                        <div class="p-5 bg-gradient-to-br from-blue-50 to-blue-100/30 rounded-xl border border-blue-200">
+                            <p class="font-semibold text-gray-900">Credit Utilization</p>
+                            <p class="text-3xl font-bold text-blue-600 mt-2">42%</p>
+                            <div class="mt-4">
+                                <div class="w-full bg-gray-200 rounded-full h-2">
+                                    <div class="bg-blue-600 h-2 rounded-full" style="width: 42%"></div>
+                                </div>
+                                <p class="text-xs text-gray-500 mt-2">Healthy utilization ratio</p>
+                            </div>
+                        </div>
+                        <div class="p-5 bg-gradient-to-br from-green-50 to-green-100/30 rounded-xl border border-green-200">
+                            <p class="font-semibold text-gray-900">Savings Rate</p>
+                            <p class="text-3xl font-bold text-green-600 mt-2">18%</p>
+                            <div class="mt-4">
+                                <div class="w-full bg-gray-200 rounded-full h-2">
+                                    <div class="bg-green-600 h-2 rounded-full" style="width: 18%"></div>
+                                </div>
+                                <p class="text-xs text-gray-500 mt-2">Above average savings</p>
+                            </div>
+                        </div>
+                        <div class="p-5 bg-gradient-to-br from-purple-50 to-purple-100/30 rounded-xl border border-purple-200">
+                            <p class="font-semibold text-gray-900">Debt-to-Income</p>
+                            <p class="text-3xl font-bold text-purple-600 mt-2">28%</p>
+                            <div class="mt-4">
+                                <div class="w-full bg-gray-200 rounded-full h-2">
+                                    <div class="bg-purple-600 h-2 rounded-full" style="width: 28%"></div>
+                                </div>
+                                <p class="text-xs text-gray-500 mt-2">Within safe limit</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div id="tab-content-loan" class="tab-content hidden">
+                    <div class="space-y-4">
+                        <div class="p-5 bg-gradient-to-br from-gray-50 to-gray-100/30 rounded-xl border border-gray-200">
+                            <div class="flex justify-between items-center">
+                                <div>
+                                    <p class="font-semibold text-gray-900">Loan Repayment Schedule</p>
+                                    <p class="text-sm text-gray-600 mt-1">7 payments remaining • Next due Jan 15</p>
+                                </div>
+                                <button class="gradient-button px-5 py-2.5 text-white font-medium rounded-lg">
+                                    View Schedule
+                                </button>
+                            </div>
+                        </div>
+                        <div class="p-5 bg-gradient-to-br from-blue-50 to-blue-100/30 rounded-xl border border-blue-200">
+                            <div class="flex justify-between items-center">
+                                <div>
+                                    <p class="font-semibold text-gray-900">Early Repayment Option</p>
+                                    <p class="text-sm text-gray-600 mt-1">Save ₹1,200 on interest with early settlement</p>
+                                </div>
+                                <button class="px-5 py-2.5 border border-blue-600 text-blue-600 font-medium rounded-lg hover:bg-blue-50 transition">
+                                    Calculate Savings
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div id="tab-content-growth" class="tab-content hidden">
+                    <div class="space-y-4">
+                        <div class="p-5 bg-gradient-to-br from-pink-50 to-pink-100/30 rounded-xl border border-pink-200">
+                            <p class="font-semibold text-gray-900">Business Expansion</p>
+                            <p class="text-sm text-gray-600 mt-2">Add 2 new products to increase revenue by 25%</p>
+                            <button class="mt-4 text-sm text-pink-600 font-semibold hover:text-pink-700 transition">
+                                View Expansion Plan →
+                            </button>
+                        </div>
+                        <div class="p-5 bg-gradient-to-br from-blue-50 to-blue-100/30 rounded-xl border border-blue-200">
+                            <p class="font-semibold text-gray-900">Digital Presence</p>
+                            <p class="text-sm text-gray-600 mt-2">Create social media profiles to reach 500+ new customers</p>
+                            <button class="mt-4 text-sm text-blue-600 font-semibold hover:text-blue-700 transition">
+                                Get Marketing Guide →
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Footer - Matching other pages -->
+<footer class="bg-gray-900 text-white py-10 mt-8">
+    <div class="max-w-7xl mx-auto px-6 text-center">
+        <p class="text-gray-400">© 2025 FIN-AID. Credit that understands life. | Empowering women toward financial freedom.</p>
+    </div>
+</footer>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    
+    // Initialize Business Chart with enhanced styling
+    const businessCtx = document.getElementById('businessChart').getContext('2d');
+    const businessChart = new Chart(businessCtx, {
+        type: 'line',
+        data: {
+            labels: ['Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+            datasets: [
+                {
+                    label: 'Revenue',
+                    data: [22000, 25000, 30000, 32000, 34000, 38000],
+                    borderColor: '#3b82f6',
+                    backgroundColor: 'rgba(59, 130, 246, 0.08)',
+                    borderWidth: 3,
+                    fill: true,
+                    tension: 0.4,
+                    pointBackgroundColor: '#3b82f6',
+                    pointBorderColor: '#ffffff',
+                    pointBorderWidth: 2,
+                    pointRadius: 6,
+                    pointHoverRadius: 8
+                },
+                {
+                    label: 'Net Profit',
+                    data: [7000, 8500, 10500, 11500, 12300, 15200],
+                    borderColor: '#ec4899',
+                    backgroundColor: 'rgba(236, 72, 153, 0.08)',
+                    borderWidth: 3,
+                    fill: true,
+                    tension: 0.4,
+                    pointBackgroundColor: '#ec4899',
+                    pointBorderColor: '#ffffff',
+                    pointBorderWidth: 2,
+                    pointRadius: 6,
+                    pointHoverRadius: 8
+                }
+            ]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    position: 'top',
+                    labels: {
+                        font: {
+                            size: 13,
+                            weight: '600'
+                        },
+                        padding: 20,
+                        usePointStyle: true,
+                        pointStyle: 'circle'
+                    }
+                },
+                tooltip: {
+                    mode: 'index',
+                    intersect: false,
+                    backgroundColor: 'rgba(255, 255, 255, 0.95)',
+                    titleColor: '#1f2937',
+                    bodyColor: '#4b5563',
+                    borderColor: 'rgba(0, 0, 0, 0.05)',
+                    borderWidth: 1,
+                    boxPadding: 10,
+                    callbacks: {
+                        label: function(context) {
+                            return `${context.dataset.label}: ₹${context.parsed.y.toLocaleString('en-IN')}`;
+                        }
+                    }
+                }
+            },
+            scales: {
+                x: {
+                    grid: {
+                        display: false
+                    },
+                    ticks: {
+                        font: {
+                            size: 12,
+                            weight: '500'
+                        }
+                    }
+                },
+                y: {
+                    beginAtZero: true,
+                    grid: {
+                        color: 'rgba(0, 0, 0, 0.03)'
+                    },
+                    ticks: {
+                        callback: function(value) {
+                            return '₹' + value.toLocaleString('en-IN');
+                        },
+                        font: {
+                            size: 12,
+                            weight: '500'
+                        }
+                    }
+                }
+            },
+            interaction: {
+                intersect: false,
+                mode: 'index'
+            }
+        }
+    });
+    
+    // Profit Sparkline with enhanced styling
+    const sparklineCtx = document.getElementById('profitSparkline').getContext('2d');
+    new Chart(sparklineCtx, {
+        type: 'line',
+        data: {
+            labels: ['Week 1', 'Week 2', 'Week 3', 'Week 4', 'Week 5', 'Week 6'],
+            datasets: [{
+                data: [85, 92, 78, 95, 88, 100],
+                borderColor: '#10b981',
+                borderWidth: 3,
+                fill: false,
+                tension: 0.5,
+                pointRadius: 0,
+                pointHoverRadius: 0
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: { display: false }
+            },
+            scales: {
+                x: { 
+                    display: false 
+                },
+                y: { 
+                    display: false 
+                }
+            },
+            elements: {
+                line: {
+                    tension: 0.4
+                }
+            }
+        }
+    });
+    
+    // Tab Functionality
+    document.querySelectorAll('.tab-button').forEach(button => {
+        button.addEventListener('click', function() {
+            const tabId = this.getAttribute('data-tab');
+            
+            // Remove active from all tabs
+            document.querySelectorAll('.tab-button').forEach(btn => {
+                btn.classList.remove('active', 'text-pink-600', 'text-blue-600', 'text-green-600');
+            });
+            
+            // Add active to clicked tab
+            this.classList.add('active');
+            if (tabId === 'financial') {
+                this.classList.add('text-pink-600');
+            } else if (tabId === 'loan') {
+                this.classList.add('text-blue-600');
+            } else {
+                this.classList.add('text-green-600');
+            }
+            
+            // Hide all tab contents
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.add('hidden');
+                content.classList.remove('active');
+            });
+            
+            // Show active tab content
+            const activeContent = document.getElementById(`tab-content-${tabId}`);
+            activeContent.classList.remove('hidden');
+            activeContent.classList.add('active');
+        });
+    });
+    
+    // Notifications Dropdown
+    const notificationsBtn = document.getElementById('notifications-btn');
+    const notificationsDropdown = document.getElementById('notifications-dropdown');
+    
+    notificationsBtn.addEventListener('click', function(e) {
+        e.stopPropagation();
+        notificationsDropdown.classList.toggle('hidden');
+    });
+    
+    // Close dropdown when clicking outside
+    document.addEventListener('click', function() {
+        notificationsDropdown.classList.add('hidden');
+    });
+    
+    // Animate progress rings on load
+    setTimeout(() => {
+        const progressRing = document.querySelector('.progress-ring-circle');
+        if (progressRing) {
+            progressRing.style.transition = 'stroke-dashoffset 1.8s cubic-bezier(0.34, 1.56, 0.64, 1)';
+            progressRing.style.strokeDashoffset = '56.6'; // 81% progress
+        }
+    }, 800);
+    
+    // Add loading animation to metric cards
+    document.querySelectorAll('.metric-card').forEach(card => {
+        card.style.opacity = '0';
+        card.style.transform = 'translateY(20px)';
+    });
+    
+    // Animate metric cards in
+    setTimeout(() => {
+        document.querySelectorAll('.metric-card').forEach((card, index) => {
+            setTimeout(() => {
+                card.style.transition = 'all 0.6s cubic-bezier(0.34, 1.56, 0.64, 1)';
+                card.style.opacity = '1';
+                card.style.transform = 'translateY(0)';
+            }, index * 100);
+        });
+    }, 300);
+    
+    // Add hover animations to feature cards
+    document.querySelectorAll('.feature-card').forEach(card => {
+        card.addEventListener('mouseenter', function() {
+            this.style.transform = 'translateY(-4px)';
+        });
+        
+        card.addEventListener('mouseleave', function() {
+            this.style.transform = 'translateY(0)';
+        });
+    });
+    
+    // Simulate live data updates
+    function updateLiveData() {
+        // Update resilience score randomly
+        const scoreElement = document.querySelector('.metric-card.border-l-pink-600 .text-4xl');
+        if (scoreElement) {
+            const change = Math.random() > 0.5 ? 1 : -1;
+            const currentScore = parseInt(scoreElement.textContent);
+            const newScore = Math.max(800, Math.min(850, currentScore + change));
+            
+            if (newScore !== currentScore) {
+                // Animate score change
+                scoreElement.style.transform = 'scale(1.1)';
+                setTimeout(() => {
+                    scoreElement.textContent = newScore;
+                    scoreElement.style.transform = 'scale(1)';
+                    
+                    // Update progress ring
+                    const percentage = (newScore / 1000) * 100;
+                    const offset = 283 - (283 * percentage / 100);
+                    const ring = document.querySelector('.progress-ring-circle');
+                    if (ring) {
+                        ring.style.strokeDashoffset = offset;
+                    }
+                    
+                    // Update percentage display
+                    const percentElement = document.querySelector('.metric-card.border-l-pink-600 .absolute span');
+                    if (percentElement) {
+                        percentElement.textContent = Math.round(percentage) + '%';
+                    }
+                }, 200);
+            }
+        }
+    }
+    
+    // Update data every 45 seconds
+    setInterval(updateLiveData, 45000);
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FIN-AID | Advanced Features</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { 
+      font-family: 'Inter', sans-serif; 
+      scroll-behavior: smooth;
+    }
+    .hover-lift { 
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); 
+    }
+    .hover-lift:hover { 
+      transform: translateY(-5px); 
+      box-shadow: 0 20px 40px rgba(236, 72, 153, 0.15); 
+    }
+    .feature-card {
+      border-left: 4px solid;
+      transition: all 0.3s ease;
+    }
+    .feature-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+    }
+    .gradient-bg {
+      background: linear-gradient(135deg, rgba(255, 241, 242, 0.95) 0%, rgba(239, 246, 255, 0.95) 100%);
+    }
+  </style>
+</head>
+
+<body class="bg-gray-50 text-gray-800">
+
+<!-- NAVIGATION BAR -->
+<nav class="bg-white shadow-md sticky top-0 z-50">
+  <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+    <h1 class="text-3xl font-extrabold bg-gradient-to-r from-pink-600 to-blue-600 bg-clip-text text-transparent tracking-tight">FIN-AID</h1>
+    <div class="space-x-8 font-medium text-gray-700">
+      <a href="index.html" class="hover:text-pink-600 transition duration-200">Home</a>
+      <a href="features.html" class="text-pink-600 border-b-2 border-pink-600 pb-1">Features</a>
+      <a href="dashboard.html" class="hover:text-pink-600 transition duration-200">Dashboard</a>
+      <a href="calculator.html" class="hover:text-pink-600 transition duration-200">Calculator</a>
+      <a href="loan-apply.html" class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition duration-200 shadow-md">Apply Now</a>
+    </div>
+  </div>
+</nav>
+
+<!-- CLEAN HERO SECTION -->
+<section class="relative overflow-hidden py-16 gradient-bg">
+  <div class="absolute inset-0 bg-gradient-to-r from-pink-300/20 to-blue-400/20 blur-3xl opacity-40"></div>
+
+  <div class="max-w-7xl mx-auto px-6 text-center relative">
+    <h2 class="text-5xl font-bold text-gray-900 leading-tight">
+      A Comprehensive Toolkit for  
+      <span class="bg-gradient-to-r from-pink-600 to-blue-600 bg-clip-text text-transparent">Financial Growth</span>
+    </h2>
+    <p class="text-gray-700 text-lg mt-4 max-w-2xl mx-auto">
+      Explore the advanced features powering the FIN-AID ecosystem. From micro-loans to AI-driven insights, we provide everything you need for financial empowerment.
+    </p>
+  </div>
+</section>
+
+<!-- MAIN FEATURE GRID WITH ENHANCED CONTENT -->
+<section class="max-w-7xl mx-auto px-6 py-16">
+  <div class="grid md:grid-cols-2 gap-12">
+
+    <!-- TEXT FEATURES WITH ENHANCED CONTENT -->
+    <div class="space-y-8">
+      <h3 class="text-4xl font-bold text-gray-900 mb-4">What FIN-AID Offers</h3>
+
+      <div class="flex gap-4 hover-lift p-4 rounded-xl bg-white/50">
+        <div class="flex-shrink-0 w-14 h-14 bg-pink-100 rounded-xl flex items-center justify-center">
+          <span class="text-2xl text-pink-600">💰</span>
+        </div>
+        <div>
+          <h4 class="text-xl font-semibold text-pink-600">Quick Micro-Loans</h4>
+          <p class="text-gray-700">Borrow ₹1,000–₹50,000 with minimal documentation and instant eligibility checks using Aadhaar, mobile data, and alternative credit scoring.</p>
+          <div class="mt-2 flex flex-wrap gap-2">
+            <span class="text-xs bg-pink-100 text-pink-700 px-2 py-1 rounded">Fast Approval</span>
+            <span class="text-xs bg-pink-100 text-pink-700 px-2 py-1 rounded">Minimal Docs</span>
+            <span class="text-xs bg-pink-100 text-pink-700 px-2 py-1 rounded">Flexible Repayment</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex gap-4 hover-lift p-4 rounded-xl bg-white/50">
+        <div class="flex-shrink-0 w-14 h-14 bg-blue-100 rounded-xl flex items-center justify-center">
+          <span class="text-2xl text-blue-600">🤖</span>
+        </div>
+        <div>
+          <h4 class="text-xl font-semibold text-blue-600">AI-Based Eligibility & Tracking</h4>
+          <p class="text-gray-700">Advanced AI scoring with real-time tracking from application → review → approval → disbursed. Receive notifications at every stage.</p>
+          <div class="mt-2 flex flex-wrap gap-2">
+            <span class="text-xs bg-blue-100 text-blue-700 px-2 py-1 rounded">Real-time Tracking</span>
+            <span class="text-xs bg-blue-100 text-blue-700 px-2 py-1 rounded">AI Scoring</span>
+            <span class="text-xs bg-blue-100 text-blue-700 px-2 py-1 rounded">Instant Notifications</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex gap-4 hover-lift p-4 rounded-xl bg-white/50">
+        <div class="flex-shrink-0 w-14 h-14 bg-purple-100 rounded-xl flex items-center justify-center">
+          <span class="text-2xl text-purple-600">💡</span>
+        </div>
+        <div>
+          <h4 class="text-xl font-semibold text-purple-600">Skill-to-Credit Program</h4>
+          <p class="text-gray-700">Complete skill modules linked to your loan purpose to unlock better terms and direct marketplace connections for income generation.</p>
+          <div class="mt-2 flex flex-wrap gap-2">
+            <span class="text-xs bg-purple-100 text-purple-700 px-2 py-1 rounded">Tailoring</span>
+            <span class="text-xs bg-purple-100 text-purple-700 px-2 py-1 rounded">Marketing</span>
+            <span class="text-xs bg-purple-100 text-purple-700 px-2 py-1 rounded">Marketplace</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex gap-4 hover-lift p-4 rounded-xl bg-white/50">
+        <div class="flex-shrink-0 w-14 h-14 bg-green-100 rounded-xl flex items-center justify-center">
+          <span class="text-2xl text-green-600">🛡️</span>
+        </div>
+        <div>
+          <h4 class="text-xl font-semibold text-green-600">Advanced Security & RBCP</h4>
+          <p class="text-gray-700">Responsibility-Based Credit Pause with AI fraud detection, bank-level encryption, and 24/7 multilingual chatbot support.</p>
+          <div class="mt-2 flex flex-wrap gap-2">
+            <span class="text-xs bg-green-100 text-green-700 px-2 py-1 rounded">RBCP Safety</span>
+            <span class="text-xs bg-green-100 text-green-700 px-2 py-1 rounded">AI Fraud Detection</span>
+            <span class="text-xs bg-green-100 text-green-700 px-2 py-1 rounded">24/7 Support</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MAIN IMAGE -->
+    <div class="relative">
+      <img 
+        src="https://images.pexels.com/photos/1181555/pexels-photo-1181555.jpeg" 
+        class="rounded-3xl shadow-2xl w-full h-full object-cover"
+        alt="Women entrepreneurs collaborating on financial planning"
+      />
+      <div class="absolute -bottom-4 -left-4 bg-white p-4 rounded-xl shadow-lg border border-gray-200">
+        <div class="flex items-center space-x-2">
+          <div class="w-3 h-3 bg-green-500 rounded-full animate-pulse"></div>
+          <span class="text-sm font-semibold text-gray-700">Live Features Dashboard</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMPREHENSIVE FEATURE SECTIONS -->
+<section class="bg-gradient-to-br from-pink-50 to-blue-50 py-16">
+  <div class="max-w-7xl mx-auto px-6">
+
+    <h3 class="text-4xl font-bold text-center text-gray-900 mb-12">Advanced Feature Categories</h3>
+
+    <div class="space-y-12">
+      <!-- Micro-Loan Functions & Scoring -->
+      <div class="bg-white rounded-2xl shadow-xl p-8 feature-card border-l-pink-600 hover-lift">
+        <div class="flex items-center mb-6">
+          <div class="w-12 h-12 bg-pink-100 rounded-xl flex items-center justify-center mr-4">
+            <span class="text-2xl text-pink-600">📋</span>
+          </div>
+          <h3 class="text-3xl font-bold text-gray-900">Micro-Loan Functions & Scoring</h3>
+        </div>
+        <div class="grid md:grid-cols-3 gap-6">
+          <div class="p-5 bg-gradient-to-br from-pink-50 to-white rounded-xl border border-pink-200">
+            <h4 class="font-semibold text-pink-600 text-lg mb-2">Instant Eligibility Check</h4>
+            <p class="text-gray-700 text-sm">Uses Aadhaar, mobile data, and alternative credit scoring for quick, unbiased approval.</p>
+          </div>
+          <div class="p-5 bg-gradient-to-br from-pink-50 to-white rounded-xl border border-pink-200">
+            <h4 class="font-semibold text-pink-600 text-lg mb-2">Transparent Tracking</h4>
+            <p class="text-gray-700 text-sm">Visual journey: Application → Review → Approval → Disbursed with real-time notifications.</p>
+          </div>
+          <div class="p-5 bg-gradient-to-br from-pink-50 to-white rounded-xl border border-pink-200">
+            <h4 class="font-semibold text-pink-600 text-lg mb-2">Flexible Repayment</h4>
+            <p class="text-gray-700 text-sm">Supports UPI, wallet, bank transfer, and auto-debit with proactive reminders.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Skill-to-Credit-to-Marketplace -->
+      <div class="bg-white rounded-2xl shadow-xl p-8 feature-card border-l-blue-600 hover-lift">
+        <div class="flex items-center mb-6">
+          <div class="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center mr-4">
+            <span class="text-2xl text-blue-600">🎓</span>
+          </div>
+          <h3 class="text-3xl font-bold text-gray-900">Skill-to-Credit-to-Marketplace</h3>
+        </div>
+        <div class="grid md:grid-cols-3 gap-6">
+          <div class="p-5 bg-gradient-to-br from-blue-50 to-white rounded-xl border border-blue-200">
+            <h4 class="font-semibold text-blue-600 text-lg mb-2">Skill-Linked Eligibility</h4>
+            <p class="text-gray-700 text-sm">Completing targeted skill modules (tailoring, marketing) directly improves future loan terms.</p>
+          </div>
+          <div class="p-5 bg-gradient-to-br from-blue-50 to-white rounded-xl border border-blue-200">
+            <h4 class="font-semibold text-blue-600 text-lg mb-2">Marketplace Connection</h4>
+            <p class="text-gray-700 text-sm">Directly links skilled borrowers to local or digital marketplaces to generate income.</p>
+          </div>
+          <div class="p-5 bg-gradient-to-br from-blue-50 to-white rounded-xl border border-blue-200">
+            <h4 class="font-semibold text-blue-600 text-lg mb-2">Goal-Based Planning</h4>
+            <p class="text-gray-700 text-sm">Tools to plan savings and expenses tied to specific personal or business milestones.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Guidance, Security & RBCP -->
+      <div class="bg-white rounded-2xl shadow-xl p-8 feature-card border-l-green-600 hover-lift">
+        <div class="flex items-center mb-6">
+          <div class="w-12 h-12 bg-green-100 rounded-xl flex items-center justify-center mr-4">
+            <span class="text-2xl text-green-600">🛡️</span>
+          </div>
+          <h3 class="text-3xl font-bold text-gray-900">Guidance, Security & RBCP</h3>
+        </div>
+        <div class="grid md:grid-cols-3 gap-6">
+          <div class="p-5 bg-gradient-to-br from-green-50 to-white rounded-xl border border-green-200">
+            <h4 class="font-semibold text-green-600 text-lg mb-2">AI Chatbot & Navigation</h4>
+            <p class="text-gray-700 text-sm">24/7 multilingual support and visual guides simplifying the entire loan journey.</p>
+          </div>
+          <div class="p-5 bg-gradient-to-br from-green-50 to-white rounded-xl border border-green-200">
+            <h4 class="font-semibold text-green-600 text-lg mb-2">Gamified Financial Literacy</h4>
+            <p class="text-gray-700 text-sm">Interactive lessons, video tutorials, and quizzes on budgeting in local languages.</p>
+          </div>
+          <div class="p-5 bg-gradient-to-br from-green-50 to-white rounded-xl border border-green-200">
+            <h4 class="font-semibold text-green-600 text-lg mb-2">Fraud & Risk Scoring</h4>
+            <p class="text-gray-700 text-sm">AI-based monitoring for safe lending environment and bank-level data encryption.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ADDITIONAL POWERFUL TOOLS -->
+<section class="max-w-7xl mx-auto px-6 py-16">
+  <h3 class="text-4xl font-bold text-center text-gray-900 mb-12">
+    More Powerful Tools & Benefits
+  </h3>
+
+  <div class="grid md:grid-cols-3 gap-8">
+    <div class="bg-white rounded-2xl shadow-xl p-8 text-center hover-lift border-t-4 border-pink-500">
+      <div class="w-20 h-20 bg-pink-100 rounded-2xl flex items-center justify-center mx-auto mb-6">
+        <span class="text-3xl text-pink-600">👭</span>
+      </div>
+      <h4 class="text-2xl font-bold text-pink-600 mb-4">Women Support Community</h4>
+      <p class="text-gray-700 leading-relaxed">
+        Join a powerful network of women sharing experiences, peer learning, and success stories through discussion groups and SHG connections.
+      </p>
+      <div class="mt-4 flex flex-wrap justify-center gap-2">
+        <span class="text-xs bg-pink-100 text-pink-700 px-3 py-1 rounded-full">Peer Learning</span>
+        <span class="text-xs bg-pink-100 text-pink-700 px-3 py-1 rounded-full">Success Stories</span>
+        <span class="text-xs bg-pink-100 text-pink-700 px-3 py-1 rounded-full">SHG Groups</span>
+      </div>
+    </div>
+
+    <div class="bg-white rounded-2xl shadow-xl p-8 text-center hover-lift border-t-4 border-blue-500">
+      <div class="w-20 h-20 bg-blue-100 rounded-2xl flex items-center justify-center mx-auto mb-6">
+        <span class="text-3xl text-blue-600">📈</span>
+      </div>
+      <h4 class="text-2xl font-bold text-blue-600 mb-4">Smart Business Insights</h4>
+      <p class="text-gray-700 leading-relaxed">
+        AI-driven P&L tracking, revenue analytics, and growth recommendations tailored to your business with predictive insights.
+      </p>
+      <div class="mt-4 flex flex-wrap justify-center gap-2">
+        <span class="text-xs bg-blue-100 text-blue-700 px-3 py-1 rounded-full">P&L Tracking</span>
+        <span class="text-xs bg-blue-100 text-blue-700 px-3 py-1 rounded-full">AI Analytics</span>
+        <span class="text-xs bg-blue-100 text-blue-700 px-3 py-1 rounded-full">Growth Tips</span>
+      </div>
+    </div>
+
+    <div class="bg-white rounded-2xl shadow-xl p-8 text-center hover-lift border-t-4 border-green-500">
+      <div class="w-20 h-20 bg-green-100 rounded-2xl flex items-center justify-center mx-auto mb-6">
+        <span class="text-3xl text-green-600">🔐</span>
+      </div>
+      <h4 class="text-2xl font-bold text-green-600 mb-4">Secure Digital Experience</h4>
+      <p class="text-gray-700 leading-relaxed">
+        Bank-level fraud protection with AI monitoring, end-to-end encryption, and secure biometric authentication for complete peace of mind.
+      </p>
+      <div class="mt-4 flex flex-wrap justify-center gap-2">
+        <span class="text-xs bg-green-100 text-green-700 px-3 py-1 rounded-full">Fraud Detection</span>
+        <span class="text-xs bg-green-100 text-green-700 px-3 py-1 rounded-full">End-to-End Encrypt</span>
+        <span class="text-xs bg-green-100 text-green-700 px-3 py-1 rounded-full">Biometric Auth</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY CHOOSE US -->
+<section class="bg-gradient-to-br from-pink-50 to-blue-50 py-16">
+  <div class="max-w-7xl mx-auto px-6">
+    <h3 class="text-4xl font-bold text-center text-gray-900 mb-12">
+      Why FIN-AID Is Trusted
+    </h3>
+
+    <div class="grid md:grid-cols-3 gap-8">
+      <div class="bg-white p-8 rounded-2xl shadow-xl text-center hover-lift">
+        <div class="w-16 h-16 bg-pink-100 rounded-2xl flex items-center justify-center mx-auto mb-4">
+          <span class="text-2xl text-pink-600">⚡</span>
+        </div>
+        <h4 class="text-xl font-bold text-pink-600 mb-3">Fast Approvals</h4>
+        <p class="text-gray-700">AI-powered decisions with minimal waiting time. Most applications processed within 24 hours.</p>
+        <div class="mt-4">
+          <div class="w-full bg-gray-200 rounded-full h-2">
+            <div class="bg-pink-600 h-2 rounded-full" style="width: 95%"></div>
+          </div>
+          <p class="text-xs text-gray-500 mt-1">95% approval within 24 hours</p>
+        </div>
+      </div>
+
+      <div class="bg-white p-8 rounded-2xl shadow-xl text-center hover-lift">
+        <div class="w-16 h-16 bg-blue-100 rounded-2xl flex items-center justify-center mx-auto mb-4">
+          <span class="text-2xl text-blue-600">📄</span>
+        </div>
+        <h4 class="text-xl font-bold text-blue-600 mb-3">Minimal Documentation</h4>
+        <p class="text-gray-700">Just Aadhaar and mobile verification is enough. No complex paperwork or multiple visits required.</p>
+        <div class="mt-4">
+          <div class="w-full bg-gray-200 rounded-full h-2">
+            <div class="bg-blue-600 h-2 rounded-full" style="width: 90%"></div>
+          </div>
+          <p class="text-xs text-gray-500 mt-1">90% less paperwork</p>
+        </div>
+      </div>
+
+      <div class="bg-white p-8 rounded-2xl shadow-xl text-center hover-lift">
+        <div class="w-16 h-16 bg-green-100 rounded-2xl flex items-center justify-center mx-auto mb-4">
+          <span class="text-2xl text-green-600">👩‍💼</span>
+        </div>
+        <h4 class="text-xl font-bold text-green-600 mb-3">Women-Centered Design</h4>
+        <p class="text-gray-700">Built specifically for women's financial empowerment with community support and skill development.</p>
+        <div class="mt-4">
+          <div class="w-full bg-gray-200 rounded-full h-2">
+            <div class="bg-green-600 h-2 rounded-full" style="width: 98%"></div>
+          </div>
+          <p class="text-xs text-gray-500 mt-1">98% women user satisfaction</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA SECTION -->
+<section class="py-16 bg-white">
+  <div class="max-w-7xl mx-auto px-6 text-center">
+    <div class="bg-gradient-to-r from-pink-600 to-blue-600 text-white p-12 rounded-3xl shadow-xl">
+      <h3 class="text-4xl font-bold mb-6">Ready to Transform Your Financial Journey?</h3>
+      <p class="text-white/90 text-lg max-w-2xl mx-auto mb-8">
+        Experience the power of FIN-AID's comprehensive features designed specifically for women entrepreneurs and financial empowerment.
+      </p>
+      <div class="flex flex-col sm:flex-row justify-center gap-6">
+        <a href="loan-apply.html" 
+           class="px-10 py-4 bg-white text-blue-600 text-lg font-semibold rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105">
+          Apply for a Loan Now →
+        </a>
+        <a href="dashboard.html" 
+           class="px-10 py-4 bg-transparent text-white text-lg font-semibold border-2 border-white rounded-xl hover:bg-white/10 transition-all duration-300">
+          Explore Dashboard Demo
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="bg-gray-900 text-white py-10">
+  <div class="max-w-7xl mx-auto px-6 text-center">
+    <p class="text-gray-400">© 2025 FIN-AID. Credit that understands life. | Empowering women toward financial freedom.</p>
+  </div>
+</footer>
+
+</body>
+</html>

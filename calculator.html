@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FIN-AID | Smart EMI & Financial Calculator</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body { 
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #f8fafc 0%, #fdf2f8 100%);
+            min-height: 100vh;
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, #ec4899 0%, #3b82f6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .glass-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 
+                0 4px 20px rgba(0, 0, 0, 0.05),
+                0 0 0 1px rgba(236, 72, 153, 0.05);
+        }
+        
+        .gradient-button {
+            background: linear-gradient(135deg, #ec4899 0%, #3b82f6 100%);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .gradient-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.7s ease;
+        }
+        
+        .gradient-button:hover::before {
+            left: 100%;
+        }
+        
+        .gradient-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 32px rgba(236, 72, 153, 0.2);
+        }
+        
+        .input-slider {
+            -webkit-appearance: none;
+            width: 100%;
+            height: 8px;
+            border-radius: 4px;
+            background: linear-gradient(90deg, #f3f4f6 0%, #e5e7eb 100%);
+            outline: none;
+        }
+        
+        .input-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #ec4899 0%, #3b82f6 100%);
+            cursor: pointer;
+            border: 3px solid white;
+            box-shadow: 0 4px 12px rgba(236, 72, 153, 0.3);
+        }
+        
+        .input-slider::-moz-range-thumb {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #ec4899 0%, #3b82f6 100%);
+            cursor: pointer;
+            border: 3px solid white;
+            box-shadow: 0 4px 12px rgba(236, 72, 153, 0.3);
+        }
+        
+        .range-label {
+            display: inline-block;
+            padding: 4px 12px;
+            background: linear-gradient(135deg, #ec4899 0%, #3b82f6 100%);
+            color: white;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-top: 8px;
+            transform: translateX(-50%);
+            position: relative;
+        }
+        
+        .range-label::after {
+            content: '';
+            position: absolute;
+            top: -6px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 0;
+            border-left: 6px solid transparent;
+            border-right: 6px solid transparent;
+            border-bottom: 6px solid #ec4899;
+        }
+        
+        .info-card {
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.08) 0%, rgba(236, 72, 153, 0.08) 100%);
+            border-left: 4px solid;
+            border-image: linear-gradient(135deg, #ec4899 0%, #3b82f6 100%) 1;
+            padding: 1.5rem;
+            border-radius: 0.75rem;
+        }
+        
+        .chart-container {
+            position: relative;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.9) 0%, rgba(248, 250, 252, 0.9) 100%);
+            border-radius: 1rem;
+            padding: 1.5rem;
+            border: 1px solid rgba(0, 0, 0, 0.03);
+        }
+        
+        .comparison-card {
+            background: white;
+            border-radius: 1rem;
+            padding: 1.5rem;
+            border: 2px solid transparent;
+            background-clip: padding-box;
+            position: relative;
+        }
+        
+        .comparison-card::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(135deg, #ec4899 0%, #3b82f6 100%);
+            border-radius: 1rem;
+            z-index: -1;
+        }
+        
+        .loan-option {
+            background: white;
+            border-radius: 1rem;
+            padding: 1.5rem;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .loan-option:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 32px rgba(236, 72, 153, 0.12);
+            border-color: rgba(236, 72, 153, 0.2);
+        }
+        
+        .loan-option.selected {
+            background: linear-gradient(135deg, rgba(236, 72, 153, 0.05) 0%, rgba(59, 130, 246, 0.05) 100%);
+            border: 2px solid;
+            border-image: linear-gradient(135deg, #ec4899 0%, #3b82f6 100%) 1;
+        }
+        
+        .repayment-breakdown {
+            background: linear-gradient(135deg, #f8fafc 0%, #fdf2f8 100%);
+            border-radius: 1rem;
+            padding: 1.5rem;
+            border: 1px solid rgba(236, 72, 153, 0.1);
+        }
+        
+        .amount-bubble {
+            background: linear-gradient(135deg, #ec4899 0%, #3b82f6 100%);
+            color: white;
+            padding: 1rem 1.5rem;
+            border-radius: 1rem;
+            font-weight: 700;
+            display: inline-block;
+            box-shadow: 0 8px 24px rgba(236, 72, 153, 0.2);
+        }
+        
+        .tenure-pill {
+            background: white;
+            border: 2px solid #e5e7eb;
+            border-radius: 2rem;
+            padding: 0.5rem 1.25rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        
+        .tenure-pill:hover {
+            border-color: #ec4899;
+            color: #ec4899;
+        }
+        
+        .tenure-pill.active {
+            background: linear-gradient(135deg, #ec4899 0%, #3b82f6 100%);
+            color: white;
+            border-color: transparent;
+        }
+        
+        .repayment-table {
+            background: white;
+            border-radius: 1rem;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+        }
+        
+        .repayment-table th {
+            background: linear-gradient(135deg, #fdf2f8 0%, #eff6ff 100%);
+            font-weight: 700;
+            padding: 1rem;
+            text-align: left;
+        }
+        
+        .repayment-table td {
+            padding: 1rem;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        }
+        
+        .repayment-table tr:hover td {
+            background: rgba(236, 72, 153, 0.03);
+        }
+        
+        .highlight-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #ec4899 0%, #3b82f6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1;
+        }
+        
+        .interest-savings {
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.1) 0%, rgba(16, 185, 129, 0.2) 100%);
+            border: 2px solid #10b981;
+            border-radius: 1rem;
+            padding: 1rem;
+        }
+    </style>
+</head>
+<body class="text-gray-800">
+
+<nav class="bg-white shadow-xl sticky top-0 z-50 border-b border-gray-100">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+        <h1 class="text-3xl font-extrabold gradient-text tracking-tight">FIN-AID</h1>
+        <div class="space-x-8 font-medium text-gray-700">
+            <a href="index.html" class="hover:text-pink-600 transition duration-300 hover:scale-105">Home</a>
+            <a href="features.html" class="hover:text-pink-600 transition duration-300 hover:scale-105">Features</a>
+            <a href="dashboard.html" class="hover:text-pink-600 transition duration-300 hover:scale-105">Dashboard</a>
+            <a href="calculator.html" class="text-pink-600 border-b-2 border-pink-600 pb-1 font-semibold">Calculator</a>
+            <a href="loan-apply.html" class="gradient-button px-5 py-2.5 text-white rounded-xl font-semibold shadow-lg hover:shadow-xl transform hover:scale-105">
+                Apply Now
+            </a>
+        </div>
+    </div>
+</nav>
+
+<section class="relative overflow-hidden py-12">
+    <div class="absolute inset-0 bg-gradient-to-r from-pink-500/5 via-blue-500/5 to-purple-500/5"></div>
+    <div class="absolute top-0 right-0 w-64 h-64 bg-pink-300/10 rounded-full blur-3xl"></div>
+    <div class="absolute bottom-0 left-0 w-64 h-64 bg-blue-300/10 rounded-full blur-3xl"></div>
+    
+    <div class="max-w-7xl mx-auto px-6 relative">
+        <div class="text-center mb-8">
+            <h2 class="text-5xl font-bold text-gray-900 mb-4">
+                Smart <span class="gradient-text">EMI & Financial</span> Calculator
+            </h2>
+            <p class="text-gray-600 text-lg max-w-3xl mx-auto">
+                Know your commitments clearly—no hidden fees, just transparent projections. 
+                Compare different scenarios and make informed financial decisions.
+            </p>
+        </div>
+        
+        <!-- Quick Loan Presets -->
+        <div class="flex flex-wrap justify-center gap-4 mb-12">
+            <div class="loan-option" onclick="selectLoanOption(10000, 12, 10)">
+                <p class="font-semibold text-gray-900">Small Business</p>
+                <p class="text-sm text-gray-600">₹10,000 • 12 Months</p>
+                <div class="mt-2 text-xs bg-pink-100 text-pink-700 px-2 py-1 rounded-full inline-block">10% APR</div>
+            </div>
+            <div class="loan-option selected" onclick="selectLoanOption(30000, 12, 12)">
+                <p class="font-semibold text-gray-900">Standard Loan</p>
+                <p class="text-sm text-gray-600">₹30,000 • 12 Months</p>
+                <div class="mt-2 text-xs bg-pink-100 text-pink-700 px-2 py-1 rounded-full inline-block">12% APR</div>
+            </div>
+            <div class="loan-option" onclick="selectLoanOption(50000, 24, 11.5)">
+                <p class="font-semibold text-gray-900">Growth Capital</p>
+                <p class="text-sm text-gray-600">₹50,000 • 24 Months</p>
+                <div class="mt-2 text-xs bg-pink-100 text-pink-700 px-2 py-1 rounded-full inline-block">11.5% APR</div>
+            </div>
+            <div class="loan-option" onclick="selectLoanOption(75000, 18, 10.5)">
+                <p class="font-semibold text-gray-900">Expansion Fund</p>
+                <p class="text-sm text-gray-600">₹75,000 • 18 Months</p>
+                <div class="mt-2 text-xs bg-pink-100 text-pink-700 px-2 py-1 rounded-full inline-block">10.5% APR</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="max-w-7xl mx-auto px-6 py-8">
+    <div class="grid lg:grid-cols-3 gap-8">
+        
+        <!-- Left Column - Inputs -->
+        <div class="lg:col-span-2 space-y-8">
+            
+            <!-- Loan Details Card -->
+            <div class="glass-card rounded-2xl p-8">
+                <div class="flex items-center justify-between mb-8">
+                    <h3 class="text-2xl font-bold text-gray-900">Loan Details Input</h3>
+                    <div class="flex items-center space-x-2">
+                        <span class="text-sm font-medium text-gray-600">Your Resilience Score:</span>
+                        <span class="text-sm font-bold text-green-600 bg-green-100 px-3 py-1 rounded-full">812</span>
+                    </div>
+                </div>
+                
+                <div class="space-y-8">
+                    <!-- Loan Amount -->
+                    <div>
+                        <div class="flex justify-between items-center mb-4">
+                            <label class="block text-gray-700 font-bold text-lg">Loan Amount</label>
+                            <span class="amount-bubble" id="loanAmountDisplay">₹30,000</span>
+                        </div>
+                        <input type="range" id="loanAmount" min="1000" max="100000" step="1000" value="30000" 
+                               class="input-slider">
+                        <div class="flex justify-between text-sm text-gray-500 mt-2">
+                            <span>₹1,000</span>
+                            <span>₹1,00,000</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Interest Rate -->
+                    <div>
+                        <div class="flex justify-between items-center mb-4">
+                            <label class="block text-gray-700 font-bold text-lg">Annual Interest Rate</label>
+                            <span class="amount-bubble" id="interestRateDisplay">12%</span>
+                        </div>
+                        <input type="range" id="interestRate" min="6" max="24" step="0.1" value="12" 
+                               class="input-slider">
+                        <div class="flex justify-between text-sm text-gray-500 mt-2">
+                            <span>6%</span>
+                            <span>24%</span>
+                        </div>
+                        <div class="mt-4 info-card">
+                            <p class="text-sm text-gray-700">
+                                <i class="fas fa-info-circle text-blue-500 mr-2"></i>
+                                Your interest rate is based on your <strong>Resilience Score</strong>. 
+                                Higher scores qualify for lower rates.
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <!-- Tenure -->
+                    <div>
+                        <div class="flex justify-between items-center mb-4">
+                            <label class="block text-gray-700 font-bold text-lg">Loan Tenure</label>
+                            <span class="amount-bubble" id="tenureDisplay">12 Months</span>
+                        </div>
+                        <input type="range" id="tenure" min="3" max="60" step="1" value="12" 
+                               class="input-slider">
+                        <div class="flex justify-between text-sm text-gray-500 mt-2">
+                            <span>3 Months</span>
+                            <span>60 Months</span>
+                        </div>
+                        
+                        <!-- Quick Tenure Options -->
+                        <div class="flex flex-wrap gap-3 mt-6">
+                            <div class="tenure-pill active" onclick="setTenure(6)">6 Months</div>
+                            <div class="tenure-pill" onclick="setTenure(12)">12 Months</div>
+                            <div class="tenure-pill" onclick="setTenure(18)">18 Months</div>
+                            <div class="tenure-pill" onclick="setTenure(24)">24 Months</div>
+                            <div class="tenure-pill" onclick="setTenure(36)">36 Months</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <button onclick="calculateEMI()" 
+                        class="gradient-button w-full py-4 text-white text-lg font-bold rounded-xl shadow-lg mt-8">
+                    <i class="fas fa-calculator mr-2"></i> Calculate Detailed Repayment Plan
+                </button>
+            </div>
+            
+            <!-- Repayment Breakdown Table -->
+            <div class="glass-card rounded-2xl p-8" id="repaymentTableContainer">
+                <h3 class="text-2xl font-bold text-gray-900 mb-6">Monthly Repayment Schedule</h3>
+                <div class="overflow-x-auto">
+                    <table class="repayment-table w-full">
+                        <thead>
+                            <tr>
+                                <th>Month</th>
+                                <th>EMI Amount</th>
+                                <th>Principal</th>
+                                <th>Interest</th>
+                                <th>Balance</th>
+                            </tr>
+                        </thead>
+                        <tbody id="repaymentSchedule">
+                            <!-- Filled by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+                <div class="mt-6 text-center">
+                    <button onclick="exportToPDF()" class="text-sm text-blue-600 font-semibold hover:text-blue-700 transition">
+                        <i class="fas fa-download mr-2"></i> Download Repayment Schedule as PDF
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Right Column - Results & Visualizations -->
+        <div class="space-y-8">
+            
+            <!-- Results Summary -->
+            <div class="glass-card rounded-2xl p-8">
+                <h3 class="text-2xl font-bold text-gray-900 mb-6">Repayment Summary</h3>
+                
+                <div class="space-y-6">
+                    <div class="text-center">
+                        <p class="text-gray-600 mb-2">Your Monthly EMI</p>
+                        <div class="highlight-number" id="emiDisplay">₹2,661</div>
+                    </div>
+                    
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="bg-gray-50 p-4 rounded-xl">
+                            <p class="text-sm text-gray-600">Total Loan Amount</p>
+                            <p class="text-xl font-bold text-gray-900" id="loanAmountResult">₹30,000</p>
+                        </div>
+                        <div class="bg-gray-50 p-4 rounded-xl">
+                            <p class="text-sm text-gray-600">Total Interest</p>
+                            <p class="text-xl font-bold text-red-600" id="interestDisplay">₹1,936</p>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-gradient-to-r from-blue-50 to-pink-50 p-5 rounded-xl border border-blue-200">
+                        <p class="text-sm text-gray-600">Total Repayment</p>
+                        <p class="text-2xl font-bold text-gray-900" id="totalPaymentDisplay">₹31,936</p>
+                    </div>
+                    
+                    <!-- Interest Rate Based on Score -->
+                    <div class="interest-savings">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-sm font-semibold text-gray-900">Interest Savings</p>
+                                <p class="text-sm text-gray-600">With better Resilience Score</p>
+                            </div>
+                            <span class="text-lg font-bold text-green-600">-₹480</span>
+                        </div>
+                        <div class="mt-3 w-full bg-gray-200 rounded-full h-2">
+                            <div class="bg-gradient-to-r from-green-400 to-emerald-500 h-2 rounded-full" style="width: 75%"></div>
+                        </div>
+                        <p class="text-xs text-gray-600 mt-2">Increase your score to 900+ for 10% APR</p>
+                    </div>
+                    
+                    <!-- Chart Visualization -->
+                    <div class="chart-container">
+                        <canvas id="emiChart"></canvas>
+                    </div>
+                    
+                    <!-- Quick Actions -->
+                    <div class="space-y-3">
+                        <button onclick="applyForLoan()" 
+                                class="gradient-button w-full py-3 text-white font-semibold rounded-xl shadow-lg">
+                            <i class="fas fa-rocket mr-2"></i> Apply for This Loan
+                        </button>
+                        <button onclick="shareResults()" 
+                                class="w-full py-3 border border-blue-600 text-blue-600 font-semibold rounded-xl hover:bg-blue-50 transition">
+                            <i class="fas fa-share-alt mr-2"></i> Share Calculation
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Comparison with Other Options -->
+            <div class="comparison-card">
+                <h3 class="text-xl font-bold text-gray-900 mb-4">Compare with Other Options</h3>
+                <div class="space-y-4">
+                    <div class="flex justify-between items-center p-3 bg-gray-50 rounded-lg">
+                        <div>
+                            <p class="font-semibold text-gray-900">6 Months</p>
+                            <p class="text-sm text-gray-600">Higher EMI, Less Interest</p>
+                        </div>
+                        <div class="text-right">
+                            <p class="font-bold text-gray-900" id="compare6mEMI">₹5,322</p>
+                            <p class="text-sm text-green-600">Save ₹968</p>
+                        </div>
+                    </div>
+                    <div class="flex justify-between items-center p-3 bg-blue-50 rounded-lg border-2 border-blue-200">
+                        <div>
+                            <p class="font-semibold text-gray-900">12 Months</p>
+                            <p class="text-sm text-gray-600">Recommended Balance</p>
+                        </div>
+                        <div class="text-right">
+                            <p class="font-bold text-gray-900" id="compare12mEMI">₹2,661</p>
+                            <p class="text-sm text-blue-600">Current Choice</p>
+                        </div>
+                    </div>
+                    <div class="flex justify-between items-center p-3 bg-gray-50 rounded-lg">
+                        <div>
+                            <p class="font-semibold text-gray-900">24 Months</p>
+                            <p class="text-sm text-gray-600">Lower EMI, More Interest</p>
+                        </div>
+                        <div class="text-right">
+                            <p class="font-bold text-gray-900" id="compare24mEMI">₹1,413</p>
+                            <p class="text-sm text-red-600">+₹1,013 Interest</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Tips & Information -->
+            <div class="info-card">
+                <h4 class="font-bold text-gray-900 mb-3">
+                    <i class="fas fa-lightbulb text-yellow-500 mr-2"></i> Smart Financial Tips
+                </h4>
+                <ul class="space-y-2 text-sm text-gray-700">
+                    <li class="flex items-start">
+                        <i class="fas fa-check text-green-500 mt-1 mr-2"></i>
+                        <span>Shorter tenures save you money on interest</span>
+                    </li>
+                    <li class="flex items-start">
+                        <i class="fas fa-check text-green-500 mt-1 mr-2"></i>
+                        <span>Complete skill modules to qualify for lower interest rates</span>
+                    </li>
+                    <li class="flex items-start">
+                        <i class="fas fa-check text-green-500 mt-1 mr-2"></i>
+                        <span>Early repayment can save up to 25% on interest</span>
+                    </li>
+                    <li class="flex items-start">
+                        <i class="fas fa-check text-green-500 mt-1 mr-2"></i>
+                        <span>Your Resilience Score directly impacts loan terms</span>
+                    </li>
+                </ul>
+                <p class="mt-4 text-xs text-gray-500">
+                    *This is an estimate. Final terms are based on your Resilience Score, Skill Module completion, and credit history.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer class="bg-gray-900 text-white py-10 mt-12">
+    <div class="max-w-7xl mx-auto px-6 text-center">
+        <p class="text-gray-400">© 2025 FIN-AID. Credit that understands life. | Empowering women toward financial freedom.</p>
+    </div>
+</footer>
+
+<script>
+    // Initialize Chart
+    let emiChart = null;
+    
+    // Initial calculation on load
+    document.addEventListener('DOMContentLoaded', function() {
+        updateSliderDisplays();
+        calculateEMI();
+        updateLoanOptions();
+        
+        // Initialize chart
+        const ctx = document.getElementById('emiChart').getContext('2d');
+        emiChart = new Chart(ctx, {
+            type: 'doughnut',
+            data: {
+                labels: ['Principal', 'Interest'],
+                datasets: [{
+                    data: [30000, 1936],
+                    backgroundColor: ['#3b82f6', '#ec4899'],
+                    borderWidth: 0,
+                    hoverOffset: 20
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                        labels: {
+                            font: {
+                                size: 12,
+                                weight: '600'
+                            },
+                            padding: 20
+                        }
+                    },
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                let label = context.label || '';
+                                if (label) {
+                                    label += ': ';
+                                }
+                                label += '₹' + context.parsed.toLocaleString('en-IN');
+                                return label;
+                            }
+                        }
+                    }
+                },
+                cutout: '65%'
+            }
+        });
+    });
+
+    function updateSliderDisplays() {
+        const loanAmount = document.getElementById('loanAmount').value;
+        const interestRate = document.getElementById('interestRate').value;
+        const tenure = document.getElementById('tenure').value;
+        
+        document.getElementById('loanAmountDisplay').textContent = '₹' + parseInt(loanAmount).toLocaleString('en-IN');
+        document.getElementById('interestRateDisplay').textContent = interestRate + '%';
+        document.getElementById('tenureDisplay').textContent = tenure + ' Months';
+        
+        document.getElementById('loanAmountResult').textContent = '₹' + parseInt(loanAmount).toLocaleString('en-IN');
+    }
+
+    function setTenure(months) {
+        document.getElementById('tenure').value = months;
+        updateSliderDisplays();
+        
+        // Update active state for tenure pills
+        document.querySelectorAll('.tenure-pill').forEach(pill => {
+            pill.classList.remove('active');
+            if (pill.textContent.includes(months + ' Months')) {
+                pill.classList.add('active');
+            }
+        });
+        
+        calculateEMI();
+    }
+
+    function selectLoanOption(amount, tenure, rate) {
+        document.getElementById('loanAmount').value = amount;
+        document.getElementById('tenure').value = tenure;
+        document.getElementById('interestRate').value = rate;
+        
+        updateSliderDisplays();
+        
+        // Update active state for loan options
+        document.querySelectorAll('.loan-option').forEach(option => {
+            option.classList.remove('selected');
+        });
+        event.currentTarget.classList.add('selected');
+        
+        calculateEMI();
+    }
+
+    function calculateEMI() {
+        const P = parseFloat(document.getElementById('loanAmount').value);
+        const annualRate = parseFloat(document.getElementById('interestRate').value);
+        const N = parseFloat(document.getElementById('tenure').value);
+
+        // Input validation
+        if (isNaN(P) || isNaN(annualRate) || isNaN(N) || P <= 0 || annualRate <= 0 || N <= 0) {
+            document.getElementById('result').innerHTML = `<p class="text-red-500 text-center">Please enter valid loan details.</p>`;
+            return;
+        }
+
+        // Monthly rate (r)
+        const R = annualRate / (12 * 100); 
+
+        // EMI Calculation: M = P [ R(1 + R)^N ] / [ (1 + R)^N – 1]
+        const EMI = P * R * Math.pow(1 + R, N) / (Math.pow(1 + R, N) - 1);
+        const totalPayment = EMI * N;
+        const totalInterest = totalPayment - P;
+
+        // Update displays with formatted numbers
+        document.getElementById('emiDisplay').textContent = '₹' + Math.round(EMI).toLocaleString('en-IN');
+        document.getElementById('interestDisplay').textContent = '₹' + Math.round(totalInterest).toLocaleString('en-IN');
+        document.getElementById('totalPaymentDisplay').textContent = '₹' + Math.round(totalPayment).toLocaleString('en-IN');
+        
+        // Update loan amount in results
+        document.getElementById('loanAmountResult').textContent = '₹' + P.toLocaleString('en-IN');
+        
+        // Update chart
+        if (emiChart) {
+            emiChart.data.datasets[0].data = [P, totalInterest];
+            emiChart.update();
+        }
+        
+        // Generate repayment schedule
+        generateRepaymentSchedule(P, annualRate, N, EMI, totalPayment);
+        
+        // Update comparison options
+        updateComparisonOptions(P, annualRate);
+    }
+
+    function generateRepaymentSchedule(P, annualRate, N, EMI, totalPayment) {
+        const R = annualRate / (12 * 100);
+        let remainingPrincipal = P;
+        let scheduleHTML = '';
+        
+        for (let i = 1; i <= N; i++) {
+            const interestForMonth = remainingPrincipal * R;
+            const principalForMonth = EMI - interestForMonth;
+            remainingPrincipal -= principalForMonth;
+            
+            if (remainingPrincipal < 0) remainingPrincipal = 0;
+            
+            scheduleHTML += `
+                <tr>
+                    <td class="font-medium">${i}</td>
+                    <td class="font-bold text-gray-900">₹${EMI.toFixed(2)}</td>
+                    <td class="text-blue-600">₹${principalForMonth.toFixed(2)}</td>
+                    <td class="text-red-500">₹${interestForMonth.toFixed(2)}</td>
+                    <td class="text-gray-600">₹${remainingPrincipal.toFixed(2)}</td>
+                </tr>
+            `;
+        }
+        
+        document.getElementById('repaymentSchedule').innerHTML = scheduleHTML;
+    }
+
+    function updateComparisonOptions(P, annualRate) {
+        // Calculate EMI for 6 months
+        const N6 = 6;
+        const R6 = annualRate / (12 * 100);
+        const EMI6 = P * R6 * Math.pow(1 + R6, N6) / (Math.pow(1 + R6, N6) - 1);
+        const totalInterest6 = (EMI6 * N6) - P;
+        
+        // Calculate EMI for 24 months
+        const N24 = 24;
+        const R24 = annualRate / (12 * 100);
+        const EMI24 = P * R24 * Math.pow(1 + R24, N24) / (Math.pow(1 + R24, N24) - 1);
+        const totalInterest24 = (EMI24 * N24) - P;
+        
+        // Current EMI for 12 months (already calculated)
+        const N12 = document.getElementById('tenure').value;
+        const EMI12 = parseFloat(document.getElementById('emiDisplay').textContent.replace(/[^0-9.-]+/g,""));
+        const totalInterest12 = parseFloat(document.getElementById('interestDisplay').textContent.replace(/[^0-9.-]+/g,""));
+        
+        // Update comparison cards
+        document.getElementById('compare6mEMI').textContent = '₹' + Math.round(EMI6).toLocaleString('en-IN');
+        document.getElementById('compare12mEMI').textContent = '₹' + Math.round(EMI12).toLocaleString('en-IN');
+        document.getElementById('compare24mEMI').textContent = '₹' + Math.round(EMI24).toLocaleString('en-IN');
+        
+        // Update interest savings indicators
+        const savings6m = totalInterest12 - totalInterest6;
+        const extra24m = totalInterest24 - totalInterest12;
+        
+        // These would update the save/extra indicators in the comparison cards
+        // Implementation depends on specific HTML structure
+    }
+
+    function updateLoanOptions() {
+        // Update quick loan options based on Resilience Score
+        const score = 812; // This would come from user data
+        
+        // Adjust rates based on score
+        const rateModifier = score >= 800 ? -2 : score >= 700 ? -1 : 0;
+        
+        document.querySelectorAll('.loan-option').forEach(option => {
+            const rateElement = option.querySelector('.text-xs');
+            let currentRate = parseInt(rateElement.textContent);
+            let newRate = Math.max(6, currentRate + rateModifier);
+            rateElement.textContent = newRate + '% APR';
+            rateElement.className = `text-xs ${newRate <= 10 ? 'bg-green-100 text-green-700' : 'bg-pink-100 text-pink-700'} px-2 py-1 rounded-full inline-block`;
+        });
+    }
+
+    function applyForLoan() {
+        const amount = document.getElementById('loanAmount').value;
+        const tenure = document.getElementById('tenure').value;
+        const rate = document.getElementById('interestRate').value;
+        
+        // Store in localStorage for application page
+        localStorage.setItem('loanApplication', JSON.stringify({
+            amount: amount,
+            tenure: tenure,
+            rate: rate,
+            emi: document.getElementById('emiDisplay').textContent
+        }));
+        
+        // Redirect to application page
+        window.location.href = 'loan-apply.html';
+    }
+
+    function shareResults() {
+        const emi = document.getElementById('emiDisplay').textContent;
+        const total = document.getElementById('totalPaymentDisplay').textContent;
+        
+        const shareText = `I just calculated my EMI with FIN-AID: ${emi}/month, Total: ${total}. Check out their smart calculator!`;
+        
+        if (navigator.share) {
+            navigator.share({
+                title: 'My FIN-AID EMI Calculation',
+                text: shareText,
+                url: window.location.href
+            });
+        } else {
+            navigator.clipboard.writeText(shareText);
+            alert('Results copied to clipboard!');
+        }
+    }
+
+    function exportToPDF() {
+        // In a real implementation, this would generate a PDF
+        alert('PDF generation feature would be implemented with a backend service.');
+        // This would typically involve sending data to a server-side PDF generator
+    }
+
+    // Event listeners for real-time updates
+    document.getElementById('loanAmount').addEventListener('input', function() {
+        updateSliderDisplays();
+        calculateEMI();
+    });
+
+    document.getElementById('interestRate').addEventListener('input', function() {
+        updateSliderDisplays();
+        calculateEMI();
+    });
+
+    document.getElementById('tenure').addEventListener('input', function() {
+        updateSliderDisplays();
+        
+        // Update active state for tenure pills
+        document.querySelectorAll('.tenure-pill').forEach(pill => {
+            pill.classList.remove('active');
+        });
+        
+        calculateEMI();
+    });
+</script>
+
+</body>
+</html>
